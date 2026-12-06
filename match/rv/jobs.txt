@@ -1,0 +1,84 @@
+node match2.js ../bigbrain_distill ../bigbrain_control 0 24 rv/rr_distilled-control_0.json
+node match2.js ../bigbrain_distill ../bigbrain_control 25 49 rv/rr_distilled-control_25.json
+node match2.js ../bigbrain_distill ../bigbrain_control 50 74 rv/rr_distilled-control_50.json
+node match2.js ../bigbrain_distill ../bigbrain_control 75 99 rv/rr_distilled-control_75.json
+node match2.js ../bigbrain_distill ../bigbrain_control 100 124 rv/rr_distilled-control_100.json
+node match2.js ../bigbrain_distill ../bigbrain_control 125 149 rv/rr_distilled-control_125.json
+node match2.js ../bigbrain_distill ../bigbrain_control 150 174 rv/rr_distilled-control_150.json
+node match2.js ../bigbrain_distill ../bigbrain_control 175 199 rv/rr_distilled-control_175.json
+node match2.js ../bigbrain_distill ../bigbrain_control 200 224 rv/rr_distilled-control_200.json
+node match2.js ../bigbrain_distill ../bigbrain_control 225 249 rv/rr_distilled-control_225.json
+node match2.js ../bigbrain_distill ../bigbrain_control 250 274 rv/rr_distilled-control_250.json
+node match2.js ../bigbrain_distill ../bigbrain_control 275 299 rv/rr_distilled-control_275.json
+node match2.js ../bigbrain_res ../bigbrain_control 0 24 rv/rr_teacher-control_0.json
+node match2.js ../bigbrain_res ../bigbrain_control 25 49 rv/rr_teacher-control_25.json
+node match2.js ../bigbrain_res ../bigbrain_control 50 74 rv/rr_teacher-control_50.json
+node match2.js ../bigbrain_res ../bigbrain_control 75 99 rv/rr_teacher-control_75.json
+node match2.js ../bigbrain_distill ../bigbrain 0 24 rv/rr_distilled-base_0.json
+node match2.js ../bigbrain_distill ../bigbrain 25 49 rv/rr_distilled-base_25.json
+node match2.js ../bigbrain_distill ../bigbrain 50 74 rv/rr_distilled-base_50.json
+node match2.js ../bigbrain_distill ../bigbrain 75 99 rv/rr_distilled-base_75.json
+node match2.js ../bigbrain_control ../bigbrain 0 24 rv/rr_control-base_0.json
+node match2.js ../bigbrain_control ../bigbrain 25 49 rv/rr_control-base_25.json
+node match2.js ../bigbrain_control ../bigbrain 50 74 rv/rr_control-base_50.json
+node match2.js ../bigbrain_control ../bigbrain 75 99 rv/rr_control-base_75.json
+node match2.js ../bigbrain_res ../bigbrain 0 24 rv/rr_teacher-base_0.json
+node match2.js ../bigbrain_res ../bigbrain 25 49 rv/rr_teacher-base_25.json
+node match2.js ../bigbrain_res ../bigbrain 50 74 rv/rr_teacher-base_50.json
+node match2.js ../bigbrain_res ../bigbrain 75 99 rv/rr_teacher-base_75.json
+node match2.js ../bigbrain_distill ../bigbrain_res 0 24 rv/rr_distilled-teacher_0.json
+node match2.js ../bigbrain_distill ../bigbrain_res 25 49 rv/rr_distilled-teacher_25.json
+node match2.js ../bigbrain_distill ../bigbrain_res 50 74 rv/rr_distilled-teacher_50.json
+node match2.js ../bigbrain_distill ../bigbrain_res 75 99 rv/rr_distilled-teacher_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_control 0 24 rv/policy_distilled-control_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_control 25 49 rv/policy_distilled-control_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_control 50 74 rv/policy_distilled-control_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_control 75 99 rv/policy_distilled-control_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain_control 0 24 rv/policy_teacher-control_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain_control 25 49 rv/policy_teacher-control_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain_control 50 74 rv/policy_teacher-control_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain_control 75 99 rv/policy_teacher-control_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain 0 24 rv/policy_distilled-base_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain 25 49 rv/policy_distilled-base_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain 50 74 rv/policy_distilled-base_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain 75 99 rv/policy_distilled-base_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_control ../bigbrain 0 24 rv/policy_control-base_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_control ../bigbrain 25 49 rv/policy_control-base_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_control ../bigbrain 50 74 rv/policy_control-base_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_control ../bigbrain 75 99 rv/policy_control-base_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain 0 24 rv/policy_teacher-base_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain 25 49 rv/policy_teacher-base_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain 50 74 rv/policy_teacher-base_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_res ../bigbrain 75 99 rv/policy_teacher-base_75.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_res 0 24 rv/policy_distilled-teacher_0.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_res 25 49 rv/policy_distilled-teacher_25.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_res 50 74 rv/policy_distilled-teacher_50.json
+MODE_A=policy MODE_B=policy node match2.js ../bigbrain_distill ../bigbrain_res 75 99 rv/policy_distilled-teacher_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_control 0 24 rv/value_distilled-control_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_control 25 49 rv/value_distilled-control_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_control 50 74 rv/value_distilled-control_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_control 75 99 rv/value_distilled-control_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain_control 0 24 rv/value_teacher-control_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain_control 25 49 rv/value_teacher-control_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain_control 50 74 rv/value_teacher-control_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain_control 75 99 rv/value_teacher-control_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain 0 24 rv/value_distilled-base_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain 25 49 rv/value_distilled-base_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain 50 74 rv/value_distilled-base_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain 75 99 rv/value_distilled-base_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_control ../bigbrain 0 24 rv/value_control-base_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_control ../bigbrain 25 49 rv/value_control-base_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_control ../bigbrain 50 74 rv/value_control-base_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_control ../bigbrain 75 99 rv/value_control-base_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain 0 24 rv/value_teacher-base_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain 25 49 rv/value_teacher-base_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain 50 74 rv/value_teacher-base_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_res ../bigbrain 75 99 rv/value_teacher-base_75.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_res 0 24 rv/value_distilled-teacher_0.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_res 25 49 rv/value_distilled-teacher_25.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_res 50 74 rv/value_distilled-teacher_50.json
+MODE_A=value MODE_B=value node match2.js ../bigbrain_distill ../bigbrain_res 75 99 rv/value_distilled-teacher_75.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_res ../bigbrain 0 24 rv/blend0.5_teacher-base_0.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_res ../bigbrain 25 49 rv/blend0.5_teacher-base_25.json
+A_OPTS='{"netWeight":0.9}' node match2.js ../bigbrain_res ../bigbrain 0 24 rv/blend0.9_teacher-base_0.json
+A_OPTS='{"netWeight":0.9}' node match2.js ../bigbrain_res ../bigbrain 25 49 rv/blend0.9_teacher-base_25.json

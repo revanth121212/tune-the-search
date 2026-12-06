@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\small
+\caption{Which half of the network carries the playing difference? $\Delta$Elo (95\% CI) of the first-named model when
+both sides use the same mode: full search (1{,}000 nodes), \emph{policy only} (play the policy's top move, no search)
+or \emph{value only} (play the move whose resulting position the value head rates best, one ply). 200 games per cell
+(100 colour-swapped openings). Lower block: full search with the first-named model's leaf weight $w$ on the network's
+value changed from the default 0.7, against Base at 0.7 (200 games per row; 100 for weight 0.9).}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\toprule
+Pairing & Full search & Policy only & Value only \\
+\midrule
+Distilled vs.\ Control & $+$13 [$-$5, $+$32] & $+$24 [$-$7, $+$56] & $+$10 [$-$28, $+$49] \\
+Teacher vs.\ Control & $-$33 [$-$70, $+$3] & $-$14 [$-$43, $+$15] & $-$69 [$-$108, $-$31] \\
+Distilled vs.\ Base & $+$47 [$+$18, $+$77] & $+$58 [$+$28, $+$89] & $+$100 [$+$64, $+$138] \\
+Control vs.\ Base & $-$14 [$-$45, $+$17] & $+$63 [$+$36, $+$92] & $+$60 [$+$20, $+$101] \\
+Teacher vs.\ Base & $-$24 [$-$57, $+$7] & $+$52 [$+$22, $+$83] & $-$37 [$-$69, $-$5] \\
+Distilled vs.\ Teacher & -- & $+$58 [$+$27, $+$90] & $+$47 [$+$13, $+$82] \\
+\midrule
+Base (weight 0.5) vs.\ Base & $+$111 [$+$78, $+$147] & & \\
+Control (weight 0.5) vs.\ Base & $+$102 [$+$68, $+$138] & & \\
+Distilled (weight 0.5) vs.\ Base & $+$98 [$+$66, $+$132] & & \\
+Teacher (weight 0.5) vs.\ Base & $+$94 [$+$59, $+$132] & & \\
+Teacher (weight 0.9) vs.\ Base & $-$108 [$-$160, $-$59] & & \\
+\bottomrule
+\end{tabular}
+\end{table*}

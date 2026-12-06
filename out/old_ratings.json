@@ -1,0 +1,152 @@
+{
+ "pairings": {
+  "distilled vs base": {
+   "a": "distilled",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 31,
+   "draws": 47,
+   "losses": 22,
+   "score": 0.545,
+   "elo": 31.4,
+   "ci_lo": -21.8,
+   "ci_hi": 86.0,
+   "los": 0.8762,
+   "penta": [
+    4,
+    9,
+    16,
+    16,
+    5
+   ],
+   "how": {
+    "draw": 47,
+    "mate": 52,
+    "material": 1
+   }
+  },
+  "teacher vs base": {
+   "a": "teacher",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 17,
+   "draws": 49,
+   "losses": 34,
+   "score": 0.415,
+   "elo": -59.6,
+   "ci_lo": -108.7,
+   "ci_hi": -12.8,
+   "los": 0.0062,
+   "penta": [
+    4,
+    20,
+    17,
+    7,
+    2
+   ],
+   "how": {
+    "draw": 49,
+    "mate": 51
+   }
+  },
+  "control vs base": {
+   "a": "control",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 31,
+   "draws": 55,
+   "losses": 14,
+   "score": 0.585,
+   "elo": 59.6,
+   "ci_lo": 14.9,
+   "ci_hi": 106.4,
+   "los": 0.9956,
+   "penta": [
+    2,
+    7,
+    15,
+    24,
+    2
+   ],
+   "how": {
+    "draw": 55,
+    "mate": 45
+   }
+  },
+  "distilled vs control": {
+   "a": "distilled",
+   "b": "control",
+   "games": 100,
+   "pairs": 50,
+   "wins": 20,
+   "draws": 56,
+   "losses": 24,
+   "score": 0.48,
+   "elo": -13.9,
+   "ci_lo": -55.5,
+   "ci_hi": 27.2,
+   "los": 0.2537,
+   "penta": [
+    1,
+    16,
+    20,
+    12,
+    1
+   ],
+   "how": {
+    "mate": 44,
+    "draw": 56
+   }
+  },
+  "distilled vs teacher": {
+   "a": "distilled",
+   "b": "teacher",
+   "games": 100,
+   "pairs": 50,
+   "wins": 33,
+   "draws": 48,
+   "losses": 19,
+   "score": 0.57,
+   "elo": 49.0,
+   "ci_lo": 0.9,
+   "ci_hi": 98.9,
+   "los": 0.9772,
+   "penta": [
+    2,
+    9,
+    16,
+    19,
+    4
+   ],
+   "how": {
+    "mate": 52,
+    "draw": 48
+   }
+  }
+ },
+ "joint": {
+  "base": {
+   "elo": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "control": {
+   "elo": 48.9,
+   "ci_lo": 10.4,
+   "ci_hi": 82.4
+  },
+  "distilled": {
+   "elo": 24.6,
+   "ci_lo": -9.7,
+   "ci_hi": 58.7
+  },
+  "teacher": {
+   "elo": -42.1,
+   "ci_lo": -78.9,
+   "ci_hi": -5.2
+  }
+ }
+}

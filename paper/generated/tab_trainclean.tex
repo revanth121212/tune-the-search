@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Top-1 accuracy (\%) / policy NLL on rows the models trained on versus the clean set. In the 140k-step runs each
+Stockfish-labelled row was seen about 18 times and each game row about 1.6 times.}
+\label{tab:trainclean}
+\setlength\tabcolsep{4pt}
+\begin{tabular}{lccc}
+\toprule
+Model & Train: SF rows & Train: game rows & Clean \\
+\midrule
+Base & 56.3 / 1.528 & 39.7 / 2.154 & 38.0 / 2.233 \\
+Control & 82.1 / 0.726 & 42.9 / 2.060 & 38.6 / 2.330 \\
+Distilled & 79.3 / 0.840 & 43.8 / 1.964 & 40.2 / 2.147 \\
+Teacher & 86.6 / 0.576 & 44.8 / 2.021 & 38.7 / 2.413 \\
+\bottomrule
+\end{tabular}
+\end{table}

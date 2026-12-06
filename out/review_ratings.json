@@ -1,0 +1,137 @@
+{
+ "pairings": {
+  "distilled-control": {
+   "a": "distilled",
+   "b": "control",
+   "games": 600,
+   "pairs": 300,
+   "wins": 161,
+   "draws": 301,
+   "losses": 138,
+   "score": 0.5192,
+   "elo": 13.3,
+   "ci_lo": -5.0,
+   "ci_hi": 31.7,
+   "los": 0.9231,
+   "penta": [
+    14,
+    61,
+    129,
+    80,
+    16
+   ],
+   "how": {
+    "repetition": 299,
+    "mate": 298,
+    "stalemate": 2,
+    "adjudicated-win": 1
+   }
+  },
+  "teacher-control": {
+   "a": "teacher",
+   "b": "control",
+   "games": 200,
+   "pairs": 100,
+   "wins": 37,
+   "draws": 107,
+   "losses": 56,
+   "score": 0.4525,
+   "elo": -33.1,
+   "ci_lo": -70.4,
+   "ci_hi": 3.4,
+   "los": 0.0379,
+   "penta": [
+    10,
+    31,
+    34,
+    18,
+    7
+   ],
+   "how": {
+    "repetition": 107,
+    "mate": 93
+   }
+  },
+  "distilled-base": {
+   "a": "distilled",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 57,
+   "draws": 113,
+   "losses": 30,
+   "score": 0.5675,
+   "elo": 47.2,
+   "ci_lo": 17.9,
+   "ci_hi": 77.1,
+   "los": 0.9992,
+   "penta": [
+    0,
+    19,
+    42,
+    32,
+    7
+   ],
+   "how": {
+    "mate": 87,
+    "repetition": 110,
+    "insufficient": 2,
+    "stalemate": 1
+   }
+  },
+  "control-base": {
+   "a": "control",
+   "b": "base",
+   "games": 56,
+   "pairs": 27,
+   "wins": 9,
+   "draws": 31,
+   "losses": 16,
+   "score": 0.4259,
+   "elo": -51.9,
+   "ci_lo": -108.9,
+   "ci_hi": 2.5,
+   "los": 0.0308,
+   "penta": [
+    2,
+    8,
+    13,
+    4,
+    0
+   ],
+   "how": {
+    "repetition": 31,
+    "mate": 25
+   }
+  }
+ },
+ "joint": {
+  "base": {
+   "elo": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "control": {
+   "elo": 11.1,
+   "ci_lo": -15.9,
+   "ci_hi": 41.5
+  },
+  "distilled": {
+   "elo": 30.1,
+   "ci_lo": 3.9,
+   "ci_hi": 56.6
+  },
+  "teacher": {
+   "elo": -22.0,
+   "ci_lo": -66.4,
+   "ci_hi": 29.1
+  }
+ },
+ "equivalence": {
+  "label": "distilled-control",
+  "margin": 35,
+  "ci90_lo": -2.0,
+  "ci90_hi": 28.7,
+  "equivalent": true
+ }
+}

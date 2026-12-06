@@ -1,0 +1,8 @@
+bigbrain vs Stockfish 1400: 2W 5D 13L (23%) -> plays like ~1185
+bigbrain vs Stockfish 1700: 1W 1D 18L (8%) -> plays like ~1264
+bigbrain vs Stockfish 2000: 0W 1D 19L (3%) -> plays like ~1364
+bigbrain: estimated rating ~1271
+bigbrain_distill vs Stockfish 1400: 7W 1D 12L (38%) -> plays like ~1311
+bigbrain_distill vs Stockfish 1700: 0W 2D 18L (5%) -> plays like ~1188
+bigbrain_distill vs Stockfish 2000: 0W 1D 19L (3%) -> plays like ~1364
+bigbrain_distill: estimated rating ~1288

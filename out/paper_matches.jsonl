@@ -1,0 +1,7 @@
+{"label":"distilled vs base","games":100,"wins":31,"draws":47,"losses":22,"score":0.545,"elo":31,"elo_lo":-18,"elo_hi":82,"los":0.8918}
+{"label":"teacher vs base","games":100,"wins":17,"draws":49,"losses":34,"score":0.415,"elo":-60,"elo_lo":-110,"elo_hi":-12,"los":0.0086}
+{"label":"control vs base","games":100,"wins":31,"draws":55,"losses":14,"score":0.585,"elo":60,"elo_lo":15,"elo_hi":106,"los":0.9944}
+{"label":"distilled vs control","games":100,"wins":20,"draws":56,"losses":24,"score":0.48,"elo":-14,"elo_lo":-60,"elo_hi":31,"los":0.2732}
+{"label":"two-brain bigPlies=2 vs base","games":40,"wins":9,"draws":24,"losses":7,"score":0.525,"elo":17,"elo_lo":-51,"elo_hi":87,"los":0.6915}
+{"label":"two-brain bigPlies=all vs base","games":40,"wins":9,"draws":20,"losses":11,"score":0.475,"elo":-17,"elo_lo":-96,"elo_hi":59,"los":0.3274}
+{"label":"distilled vs teacher","games":100,"wins":33,"draws":48,"losses":19,"score":0.57,"elo":49,"elo_lo":0,"elo_hi":99,"los":0.9739}

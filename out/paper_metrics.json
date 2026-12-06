@@ -1,0 +1,49 @@
+{
+ "positions": 37208,
+ "base": {
+  "params": 12359683,
+  "policy_top1_all": 0.3739,
+  "policy_top1_winners": 0.3742,
+  "policy_top5_all": 0.7269,
+  "policy_nll_winners": 2.259,
+  "value_mae_vs_stockfish": 0.3194,
+  "value_sign_agree": 0.725,
+  "value_ce_vs_target": 0.7998,
+  "top1_agree_with_teacher": 0.5456,
+  "kl_teacher_to_model": 0.7045
+ },
+ "control": {
+  "params": 12359683,
+  "policy_top1_all": 0.3834,
+  "policy_top1_winners": 0.3876,
+  "policy_top5_all": 0.7369,
+  "policy_nll_winners": 2.3224,
+  "value_mae_vs_stockfish": 0.313,
+  "value_sign_agree": 0.7324,
+  "value_ce_vs_target": 0.8466,
+  "top1_agree_with_teacher": 0.5438,
+  "kl_teacher_to_model": 0.8401
+ },
+ "distilled": {
+  "params": 12359683,
+  "policy_top1_all": 0.397,
+  "policy_top1_winners": 0.4003,
+  "policy_top5_all": 0.7557,
+  "policy_nll_winners": 2.1482,
+  "value_mae_vs_stockfish": 0.295,
+  "value_sign_agree": 0.7408,
+  "value_ce_vs_target": 0.7898,
+  "top1_agree_with_teacher": 0.6195,
+  "kl_teacher_to_model": 0.5041
+ },
+ "teacher": {
+  "params": 24948739,
+  "policy_top1_all": 0.3866,
+  "policy_top1_winners": 0.3916,
+  "policy_top5_all": 0.7321,
+  "policy_nll_winners": 2.3698,
+  "value_mae_vs_stockfish": 0.2945,
+  "value_sign_agree": 0.7336,
+  "value_ce_vs_target": 0.8025
+ }
+}

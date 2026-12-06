@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering\footnotesize
+\caption{Linear-probe AUC on the clean set (best layer; 95\% bootstrap interval over the 6{,}000 test positions; probes fit
+on 18{,}000). Input: the same probe on the 909 input bits. Random init.: an untrained network of the base architecture,
+the control task for any ``the network computed this'' claim.}
+\label{tab:probes}
+\setlength\tabcolsep{3pt}
+\begin{tabular}{lrrccccc}
+\toprule
+Concept & Rate (\%) & Input & Random init. & Base & Control & Distilled & Teacher \\
+\midrule
+Own piece hanging & 21.9 & 0.72 & 0.72 [0.70, 0.73] & 0.79 [0.77, 0.80] & 0.80 [0.79, 0.81] & 0.81 [0.80, 0.82] & 0.79 [0.78, 0.81] \\
+Opp.\ piece hanging & 18.5 & 0.75 & 0.72 [0.70, 0.73] & 0.85 [0.84, 0.86] & 0.87 [0.86, 0.88] & 0.89 [0.88, 0.90] & 0.87 [0.86, 0.88] \\
+Own R/Q hanging & 4.7 & 0.73 & 0.72 [0.69, 0.74] & 0.83 [0.81, 0.85] & 0.82 [0.80, 0.85] & 0.85 [0.83, 0.87] & 0.82 [0.80, 0.84] \\
+Material ahead & 19.2 & 1.00 & 0.83 [0.82, 0.84] & 0.92 [0.91, 0.93] & 0.95 [0.94, 0.95] & 0.95 [0.94, 0.96] & 0.95 [0.94, 0.95] \\
+SF: winning & 32.1 & 0.80 & 0.73 [0.72, 0.74] & 0.85 [0.84, 0.86] & 0.87 [0.86, 0.88] & 0.88 [0.87, 0.89] & 0.87 [0.86, 0.88] \\
+SF: losing & 27.5 & 0.81 & 0.73 [0.72, 0.75] & 0.86 [0.85, 0.87] & 0.87 [0.86, 0.88] & 0.88 [0.87, 0.89] & 0.87 [0.86, 0.88] \\
+\bottomrule
+\end{tabular}
+\end{table}

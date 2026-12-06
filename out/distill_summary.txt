@@ -1,0 +1,1 @@
+distilled fast brain vs current: 18 wins, 16 draws, 6 losses of 40 -> 65.0%, about 108 Elo

@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{Held-out evaluation on 37{,}208 positions never used for training (last 2\% of every Stockfish-labelled shard).
+Top-1/Top-5: the played move is the network's first / among its first five choices. NLL: negative log-likelihood of
+moves by the eventual winner or drawer (lower is better). MAE: mean absolute difference between the network's expected
+score $P(\text{win})-P(\text{loss})$ and Stockfish's (lower is better). Sign: the two agree on who is better.
+Agree: top-1 move agrees with the teacher's.}
+\label{tab:offline}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Params & Top-1 (\%) & Top-5 (\%) & NLL $\downarrow$ & MAE $\downarrow$ & Sign (\%) & Agree (\%) \\
+\midrule
+Base (12.4M) & 12.4M & 37.4 & 72.7 & 2.259 & 0.319 & 72.5 & 54.6 \\
+Control (12.4M) & 12.4M & 38.3 & 73.7 & 2.322 & 0.313 & 73.2 & 54.4 \\
+Distilled (12.4M) & 12.4M & 39.7 & 75.6 & 2.148 & 0.295 & 74.1 & 62.0 \\
+Teacher (24.9M) & 24.9M & 38.7 & 73.2 & 2.370 & 0.294 & 73.4 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

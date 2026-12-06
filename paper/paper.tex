@@ -1,0 +1,411 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,natbib,textcomp,placeins}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setcitestyle{numbers,square}
+\raggedbottom
+\input{generated/numbers.tex}
+
+\title{\textbf{Tune the Search Before Comparing Networks:}\\ Growing and Distilling a Small Chess Network on a CPU}
+\author{V Revanth Reddy\\ \small Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We train a small chess network on a laptop CPU and test two ways to improve it: growing it to twice the size with
+function-preserving residual layers, and distilling the grown network back into the small architecture. Both raise
+held-out move accuracy, and distillation's gain over a step-matched control replicates across two runs. In play, one
+search parameter mattered more than either. Lowering the weight the engine's leaf evaluation puts on the network's value
+from its default 0.7 to 0.3, chosen by a sweep, made the base network \num{tuned-total} Elo stronger (95\% CI
+\num{tuned-total-ci}). With both sides at the tuned weight, no network differed detectably from the base, and the
+distilled student scored \num{w03-distilledcontrol-elo} Elo against its control (CI \num{w03-distilledcontrol-ci});
+at the default weight a pre-registered 600-game match found the two equivalent within $\pm35$ Elo. Held-out accuracy
+and value error against Stockfish ranked the grown network near the top although it played worst at the default
+weight; the value head's calibration against game results did not. Networks for search-based players should be
+compared only after the search has been tuned.
+\end{abstract}
+
+\section{Introduction}
+Neural chess engines pair a learned evaluator with search \cite{silver2018general,nasu2018nnue,lczero}. On commodity
+hardware the evaluator must be cheap enough to be called hundreds of times per move, so practitioners improve it by
+training longer, scaling it up, or distilling a larger model into a deployable one \cite{hinton2015distilling}. These
+choices are usually judged by held-out loss or accuracy, while the quantity that matters is strength \emph{inside a search}.
+Engine developers measure that strength directly with large, statistically controlled match series
+\cite{fishtest,wald1945sequential}; small-scale research rarely does.
+
+We report a small case study run on a single laptop CPU. Our contributions:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item \textbf{One search setting outweighed every network change.} A sweep of the leaf evaluation's weight on the
+network's value found 0.3 best among the values tried; relative to the default 0.7 it gains \num{tuned-total} Elo for
+the base network alone (CI \num{tuned-total-ci}). In direct matches with both sides at 0.3, every trained network's 95\%
+interval against the base network includes zero (the intervals span \num{j03-cilo} to \num{j03-cihi} Elo): no training
+intervention produced a detectable gain.
+\item \textbf{Growing helped offline and hurt play at the default setting.} A network grown to twice the size,
+initialised to compute exactly the small network's function \cite{chen2016net2net}, improves offline move accuracy and
+value error against Stockfish but is the weakest model at the default weight. Its policy alone beats Base as much as the
+control's does; its value head is the worst in value-only play. At the tuned weight, where the search relies less on
+that value, its deficit is no longer detectable (\num{w03-teacherbase-elo} Elo, CI \num{w03-teacherbase-ci}).
+\item \textbf{Distillation's offline gains barely reached play.} Against a \emph{step-matched} control (same
+initialisation, data stream, optimiser and step count, no teacher), the student is better on every policy metric in two
+independent runs. In play the two are equivalent within a pre-registered $\pm35$ Elo at the default setting; at the
+tuned setting the student scores \num{w03-distilledcontrol-elo} Elo (CI \num{w03-distilledcontrol-ci}), no difference
+detectable.
+\item \textbf{Statistics that match the design.} Games are scored as colour-swapped pairs (pentanomial variance), all
+models are rated jointly by a Bradley--Terry fit \cite{bradley1952rank}, and equivalence is tested with two one-sided
+tests \cite{schuirmann1987comparison}. Smaller samples of the same kind of data gave conclusions that did not hold up.
+\item \textbf{The common metrics misled; calibration against outcomes did not.} Held-out top-1 accuracy and value error
+against Stockfish both rank the grown network near the top. The value head's cross-entropy against actual game results
+orders the four models almost as play at the default setting does, with the grown network last. A plausible mechanism is the training mix:
+Stockfish-labelled positions were revisited about \num{epochs-sf} times and largely memorised
+(\num{teacher-train_sf-top1}\% top-1 on them against \num{teacher-policy_top1}\% on an unseen month), and the grown
+network's recipe put only a quarter of its value weight on game results (Table~\ref{tab:recipe}).
+\end{enumerate}
+
+\section{Related work}
+\textbf{Neural chess.} AlphaZero and Leela Chess Zero learn policy and value networks by self-play
+\cite{silver2018general,lczero}; NNUE makes evaluation cheap enough for deep alpha-beta search \cite{nasu2018nnue}.
+Supervised networks predict human moves \cite{mcilroy2020aligning}, and large transformers trained on Stockfish
+annotations play strongly without search \cite{ruoss2024amortized}. \citet{jones2021scaling} relates network size and
+compute to playing strength in board games, measured by matches rather than loss; we work far below that scale.
+\textbf{Engine testing.} Stockfish accepts changes only after sequential probability ratio tests
+\cite{wald1945sequential} over thousands of game pairs \cite{fishtest}; we borrow its pentanomial pair statistics.
+\textbf{Distillation.} Soft targets transfer ``dark knowledge'' \cite{hinton2015distilling}; born-again students can
+surpass same-size teachers \cite{furlanello2018born}; large capacity gaps can hurt \cite{mirzadeh2020improved};
+students often match their teachers poorly even when they generalise well \cite{stanton2021does}; and long, consistent
+distillation matters \cite{beyer2022knowledge}. Our control isolates the teacher's contribution from the extra training.
+\textbf{Probing.} Linear probes measure linear decodability \cite{alain2016understanding} and need control baselines
+to be interpreted \cite{hewitt2019designing}; \citet{mcgrath2022acquisition} traced chess concepts through AlphaZero. Our
+probing results are secondary and appear in Appendix~\ref{app:probes}.
+
+\section{Setup}
+\subsection{Data and held-out sets}
+Training data come from the Lichess Elite Database \cite{lichesselite} (June--December 2020, base time $\geq$ 3 minutes,
+8\% of positions sampled) and the historical games of 30 world-class players (50\% sampled): 22.7M positions, each with
+the move played and the final result from the mover's perspective. For 2.0M positions, sampled from the same games, we
+also store Stockfish's \cite{stockfish} win/draw/loss estimate after a 5{,}000-node search.
+
+\textbf{Leakage and the clean set.} The first version of this study held out the last 2\% of each file. Because the
+Stockfish positions were sampled from the same games as the game positions, held-out Stockfish positions could share
+games, and occasionally positions, with training rows. All offline numbers here are instead computed on a \emph{clean}
+set: \num{clean-n} positions from January 2021 Elite games, a month that contributed nothing to training, labelled
+with the same Stockfish settings. Match openings come from a later part of the same month (\S\ref{sec:protocol}).
+
+\subsection{Input encoding}
+A position is 909 binary features from the side to move's perspective (the board is mirrored for Black): 768
+piece-square bits, 128 attack-map bits (squares attacked by each side), 4 castling rights, 8 en-passant files and an
+in-check bit. Which piece attacks which, and whether a piece is defended, are not given.
+
+\subsection{Models}
+\textbf{Base.} An MLP $909\to2048\to2048\to1024$ with ReLU, a policy head over $64\times64$ from-to moves and a 3-way
+win/draw/loss value head; 12.4M parameters. It was trained with AdamW \cite{loshchilov2019decoupled} (batch 512) for
+17k steps on game data, then 60k steps on batches of 256 game and 256 Stockfish positions, where the policy learns only
+moves by the side that went on to win or draw.
+
+\textbf{Teacher (grown).} Three residual layers $h \mapsto \mathrm{ReLU}(h + Wh + b)$ \cite{he2016deep} of width 2048 are
+inserted between the base network's second and third layers with $W=0$, $b=0$. Since incoming activations are
+non-negative, the grown network computes exactly the base function at initialisation (verified; maximum output
+difference 0). It has 24.9M parameters and was trained for 143{,}046 further steps.
+
+\textbf{Distilled student.} Initialised from the base weights and trained for 139{,}793 steps on
+\begin{align*}
+\mathcal{L} &= \tfrac12\,\mathrm{CE}(\text{played move}) + \tfrac12\,\mathrm{CE}(p_T,\, p_S)\\
+&\quad + \mathrm{CE}\!\big(\tfrac12 v_T + \tfrac12 v^\star,\; v_S\big),
+\end{align*}
+where $p_T, v_T$ are the teacher's move and win/draw/loss distributions and $v^\star$ is the game result (game rows)
+or $0.85\cdot$Stockfish$\,+\,0.15\cdot$result (Stockfish rows).
+
+\textbf{Control.} Identical to the student with the teacher's terms removed:
+$\mathcal{L}=\mathrm{CE}(\text{played move})+\mathrm{CE}(v^\star, v_S)$. We call it \emph{step-matched}: it sees the
+same number of batches from the same streams, but does not spend the teacher's forward passes.
+
+\textbf{The teacher's recipe differs from the control's.} The teacher was trained before the control was designed and
+differs in more than capacity (Table~\ref{tab:recipe}). Comparisons involving the teacher therefore confound size with
+recipe, and we interpret them accordingly.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Training recipes after the base network. Both start from the base weights.}
+\label{tab:recipe}
+\setlength\tabcolsep{3pt}
+\begin{tabular}{lll}
+\toprule
+ & Teacher & Control / Student \\
+\midrule
+Parameters & 24.9M (grown) & 12.4M \\
+Steps & 143{,}046 & 139{,}793 \\
+Peak LR (warm-up) & $4\cdot10^{-4}$ (1k) & $3\cdot10^{-4}$ (0.5k) \\
+Schedule & cosine to $10^{-5}$ & cosine to $10^{-5}$ \\
+Value loss, game rows & weight 0.25 & weight 1 \\
+Value loss, SF rows & weight 1 & weight 1 \\
+Policy target & played move & played (+ teacher) \\
+Batch & 256 game + 256 SF & 256 game + 256 SF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Search and match protocol}\label{sec:protocol}
+All networks play in the same engine: iterative-deepening alpha-beta with a transposition table, where the policy orders
+moves and prunes all but the top few at each depth (captures and early checks are always kept), and leaves are scored as
+$w\,(P(\text{win})-P(\text{loss})) + (1-w)\tanh(q/6)$, with $q$ a capture-only quiescence search on material. The
+default $w=0.7$ was set while developing the base engine, before this study; \S\ref{sec:ablation} shows it is far from
+the best setting under the fixed-node protocol, tunes $w$ for the base network, and repeats the comparisons at the
+tuned value.
+
+\textbf{Main protocol (this revision).} Each engine searches a fixed 1{,}000 nodes per move, which removes speed and
+machine-load effects. Openings are 300 distinct eight-ply lines from January 2021 games, kept only if Stockfish judges
+them level ($|$eval$|\leq60$ centipawns at depth 12). Each opening is played twice with colours swapped; games longer than
+200 plies are adjudicated by material ($\pm3$). The distilled--control match, its 600-game size and a $\pm35$ Elo
+equivalence margin were fixed in writing before any game was played. Ratings come from a joint Bradley--Terry fit
+\cite{bradley1952rank} with intervals from 1{,}000 bootstrap resamples of opening pairs.
+\textbf{Original protocol.} The first version used 1\,s per move and 50 five-move openings; those results are in
+Appendix~\ref{app:old}.
+
+\textbf{Compute.} Everything ran on one Apple M1 laptop (8 GB RAM) on the CPU, using PyTorch for training and a
+JavaScript engine for play. A student or control run takes about 8 hours; the teacher run took about 10.
+
+\section{Results}
+\input{generated/tab_offline.tex}
+\input{generated/tab_matches.tex}
+
+\subsection{Offline: distillation helps, replicably}
+On the clean set (Table~\ref{tab:offline}) the student has the best top-1 accuracy (\num{distilled-policy_top1}\% vs.\
+\num{control-policy_top1}\% for the control), top-5 and policy NLL (\num{distilled-policy_nll} vs.\
+\num{control-policy_nll}), and a lower value error than the control (\num{distilled-value_mae_vs_stockfish} vs.\
+\num{control-value_mae_vs_stockfish}). The teacher's value error (\num{teacher-value_mae_vs_stockfish}) is slightly
+below the student's and its top-1 accuracy (\num{teacher-policy_top1}\%) slightly above the control's, but its policy NLL
+(\num{teacher-policy_nll}) is the worst of the four, worse even than the base network's (\num{base-policy_nll}).
+
+\textbf{Replication.} We trained the control and the student a second time with a different data order, to the same
+139{,}793 steps. On the clean set the second student again leads the second control (\num{distill2-policy_top1}\% vs.\
+\num{control2-policy_top1}\% top-1, NLL \num{distill2-policy_nll} vs.\ \num{control2-policy_nll}; bottom rows of
+Table~\ref{tab:offline}), almost exactly reproducing run~1. Over the last 20k steps of training the student--control gap
+on the training-time evaluation is \num{seed-gap1-acc} vs.\ \num{seed-gap2-acc} points of top-1 accuracy and
+\num{seed-gap1-mae} vs.\ \num{seed-gap2-mae} value MAE in runs 1 and 2 (Figure~\ref{fig:curves}). The offline benefit
+of distillation is reproducible.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/curves.pdf}
+\caption{Training-time evaluation of the control and the student, two runs each (5-point moving average of evaluations
+every 2k steps on 8{,}192 random positions). The student--control gap appears early and is the same in both runs.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Playing strength}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\linewidth]{figs/ratings.pdf}
+\caption{Fixed-node ratings relative to Base at the default leaf weight. (a) Joint Bradley--Terry ratings: filled
+circles, every engine at the default weight 0.7; hollow circles, weight 0.5; squares, the tuned weight 0.3 (one joint
+fit chaining the weight-0.5 matches, the sweep and the direct matches at 0.3).
+(b) Pairwise results at the default weight with pentanomial 95\% intervals; the shaded band is the pre-registered
+equivalence margin; game counts in parentheses.}
+\label{fig:ratings}
+\end{figure*}
+
+\textbf{Distilled vs.\ control (pre-registered).} Over 600 games the student scored \num{distilledcontrol-wins} wins,
+\num{distilledcontrol-draws} draws and \num{distilledcontrol-losses} losses: \num{distilledcontrol-elo} Elo, 95\% CI
+\num{distilledcontrol-ci}. The 90\% interval, [\num{eq-lo}, \num{eq-hi}], lies inside $\pm35$, so the two are
+\emph{equivalent at that margin}: distillation produced no playing difference larger than 35 Elo.
+\textbf{Replication.} The second student beat the second control by \num{rep-elo} Elo (CI \num{rep-ci},
+\num{rep-games} games), the same direction. Pooling the opening pairs of both matches (\num{pool-games} games; a
+post-hoc analysis, not the pre-registered one) gives \num{pool-elo} Elo, CI \num{pool-ci}: a small positive effect,
+still inside the equivalence margin (90\% CI \num{pool-ci90}).
+
+\textbf{Distillation vs.\ extra training.} At fixed nodes the student beats Base (\num{distilledbase-elo} Elo, CI
+\num{distilledbase-ci}) while the control does not (\num{controlbase-elo}, CI \num{controlbase-ci},
+\num{controlbase-games} games). In the joint fit the student is the only model whose interval excludes Base
+(\num{joint-distilled}, CI \num{joint-distilled-ci}; control \num{joint-control}, CI \num{joint-control-ci}). This
+edge is specific to the default leaf weight: at the tuned weight neither model is distinguishable from Base
+(\S\ref{sec:ablation}), and in the original 1\,s protocol the order of control and student was reversed
+(Appendix~\ref{app:old}).
+
+\textbf{The grown teacher.} The teacher lost to the control by \num{teachercontrol-elo} Elo (CI
+\num{teachercontrol-ci}) and to Base by \num{teacherbase-elo} (CI \num{teacherbase-ci}), and has the lowest joint
+rating, \num{joint-teacher} Elo relative to Base (CI \num{joint-teacher-ci}; Figure~\ref{fig:ratings}a). In the
+original 1\,s protocol it lost to Base by \num{old-teachervsbase-elo} Elo (CI \num{old-teachervsbase-ci}). Growing did
+not improve play; \S\ref{sec:ablation} shows that its deficit depends on how much the search trusts its value.
+
+\subsection{Where the difference lives: policy, value and blend}\label{sec:ablation}
+\input{generated/tab_ablation.tex}
+Table~\ref{tab:ablation} replays each pairing with both sides restricted to one half of the network. \textbf{Policy
+only:} every trained network beats Base by a similar margin (\num{policy-teacherbase-elo} to
+\num{policy-controlbase-elo} Elo), and the teacher's policy is no worse than the control's
+(\num{policy-teachercontrol-elo}, CI \num{policy-teachercontrol-ci}). Head to head, the student's policy beats the
+teacher's (\num{policy-distilledteacher-elo}, CI \num{policy-distilledteacher-ci}) and, not significantly, the
+control's (\num{policy-distilledcontrol-elo}), in line with its better clean-set NLL.
+\textbf{Value only:} the ordering is that of full search: student (\num{value-distilledbase-elo} vs.\ Base), control
+(\num{value-controlbase-elo}), Base, teacher (\num{value-teacherbase-elo}, CI \num{value-teacherbase-ci}). The teacher's
+value head is the one trained component that is worse than Base's.
+
+\textbf{Leaf weight.} All full-search games above use the default $w=0.7$. Moving the teacher to $w=0.9$ costs it
+\num{blend0.9-elo} Elo against Base (CI \num{blend0.9-ci}). Moving any model to $w=0.5$ gains about 100 Elo against
+Base at 0.7 (lower block of Table~\ref{tab:ablation}), \emph{including Base itself} (\num{w05-base-elo}, CI
+\num{w05-base-ci}).
+
+\input{generated/tab_tuned.tex}
+\textbf{Tuning the weight.} We then swept $w$ for Base alone, playing Base at $w\in\{0.3,0.4,0.6\}$ against Base at 0.5
+(Table~\ref{tab:tuned}, top). Strength rises steadily as the weight falls: \num{sweep0.6-elo}, \num{sweep0.4-elo} and
+\num{sweep0.3-elo} Elo for 0.6, 0.4 and 0.3. Chaining the matches in one joint fit puts Base at 0.3 \num{tuned-total} Elo
+(CI \num{tuned-total-ci}) above Base at the default 0.7. The best value tried is the lowest, so the optimum may lie
+below 0.3.
+
+\textbf{Comparing at the tuned weight.} We then replayed the main comparisons with \emph{both} sides at $w=0.3$
+(Table~\ref{tab:tuned}, bottom), so that no estimate goes through a common opponent. The student scored
+\num{w03-distilledcontrol-wins} wins, \num{w03-distilledcontrol-draws} draws and \num{w03-distilledcontrol-losses}
+losses against the control: \num{w03-distilledcontrol-elo} Elo, CI \num{w03-distilledcontrol-ci} (90\% CI
+[\num{eq03-lo}, \num{eq03-hi}], which is not inside $\pm35$, so this smaller match neither shows a difference nor
+establishes equivalence). Against Base, the control scored \num{w03-controlbase-elo} (CI \num{w03-controlbase-ci}),
+the student \num{w03-distilledbase-elo} (CI \num{w03-distilledbase-ci}) and the teacher \num{w03-teacherbase-elo} (CI
+\num{w03-teacherbase-ci}), 100 games each (Figure~\ref{fig:ratings}a, square markers). At the tuned weight no
+network is distinguishable from Base or from another, and the teacher's deficit at the default setting is no longer
+detectable. These matches can rule out differences of about 40--50 Elo, not smaller ones; the weight was tuned for Base
+and used for every network, which, if anything, favours Base.
+
+\textbf{Why each half wins but the whole does not.} At the default weight, the control's policy alone and its value
+alone each beat Base by about 60 Elo, yet in full search it does not (\num{controlbase-elo}). The leaf weight explains
+part of this: $w=0.7$ makes every engine lean on its value head, and at $w=0.5$ all engines improve by a similar amount.
+It does not explain why the gains of each half vanish at every setting we tried. Our hypothesis is that the search supplies much
+of what the improved networks add: a 1{,}000-node search with a material quiescence search already finds the tactical
+moves that make a better policy or value win when used alone. We have not tested this directly, e.g.\ by varying the
+node budget.
+
+\textbf{Checkpoints.} Within the second control run, checkpoints at 40k, 80k and 139.8k steps scored
+\num{ck-control2-40000-elo}, \num{ck-control2-80000-elo} and \num{ck-control2-139793-elo} Elo against Base (100 games
+each, intervals about $\pm45$) while training-time accuracy rose throughout; the student's 40k and 80k checkpoints
+(\num{ck-distill2-40000-elo}, \num{ck-distill2-80000-elo}) were likewise indistinguishable from Base. These small
+matches show no trend and are too imprecise to support a claim of their own.
+
+\subsection{Offline metrics versus play}
+Figure~\ref{fig:scatter} plots each model's clean-set metrics against its joint rating, with every axis oriented so
+that better is to the right. The two metrics most often reported mislead: top-1 accuracy puts the teacher second and
+value error against Stockfish puts it first, yet it has the lowest rating. The value head's cross-entropy against game
+results orders the models almost as play does (control \num{control-value_ce_vs_result}, student
+\num{distilled-value_ce_vs_result}, Base \num{base-value_ce_vs_result}, teacher \num{teacher-value_ce_vs_result}; joint
+ratings \num{joint-control}, \num{joint-distilled}, 0, \num{joint-teacher}); the only swap is between control and
+student, whose ratings overlap. Its calibration error (ECE) gives the same order, and policy NLL also puts the teacher
+last. These are ratings at the default leaf weight. At the tuned weight the differences in play are too small to rank, so
+whether calibration still predicts play there cannot be checked with our data; the lack of differences is
+itself consistent with value calibration mattering less once the search relies less on the value. The search consumes the value as an estimate of the game result, so it is plausible that calibration against
+outcomes, not agreement with a stronger engine, is what transfers. Four models cannot establish a predictor, but for
+model selection the advice is concrete: report value calibration against results alongside accuracy.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\linewidth]{figs/scatter.pdf}
+\caption{Clean-set offline metrics against joint fixed-node rating (95\% CI), one point per model. Axes (b)--(d) are
+reversed so that better is always to the right. Only (c) and (d) put the teacher last, as play does.}
+\label{fig:scatter}
+\end{figure*}
+
+\subsection{Memorised Stockfish rows and overconfidence}
+Each batch is half game and half Stockfish positions, but the Stockfish set is eleven times smaller, so over a 140k-step
+run each Stockfish row is revisited about \num{epochs-sf} times and each game row about \num{epochs-game} times.
+Table~\ref{tab:trainclean} and Figure~\ref{fig:overconf} show the consequence. On Stockfish rows the models trained for
+another 140k steps reach 79--87\% top-1 accuracy, against 38--40\% on the clean set; the gap is smallest for Base,
+which saw those rows the fewest times. On unseen positions the teacher and control assign \num{teacher-mean_top1_prob}\%
+and \num{control-mean_top1_prob}\% mean probability to their top move while being right about 39\% of the time
+(overconfidence \num{teacher-overconf} and \num{control-overconf} points), against \num{base-overconf} for Base and
+\num{distilled-overconf} for the student, whose soft targets appear to act as a regulariser.
+
+We first suspected that an overconfident policy prunes good moves away. The ablations do not make this the main cause
+of the teacher's deficit: its policy alone beats Base by as much as the control's, whereas its value alone is the only
+one below Base. The value head is the better explanation. The teacher's recipe put weight 1 on the memorised Stockfish value targets but only 0.25 on game
+results; its value has the lowest error against Stockfish (\num{teacher-value_mae_vs_stockfish}) but the worst
+cross-entropy and calibration against real outcomes (\num{teacher-value_ce_vs_result} and \num{teacher-value_ece}, vs.\
+\num{base-value_ce_vs_result} and \num{base-value_ece} for Base), it is the worst value in value-only play, and its
+deficit becomes undetectable when the search trusts the value less ($w=0.5$ or $0.3$). This account is consistent with all our
+measurements but rests on one teacher; a teacher retrained with the control's value weights would test it directly.
+
+\input{generated/tab_trainclean.tex}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\linewidth]{figs/overconf.pdf}
+\caption{(a) Top-1 accuracy on training rows and on the clean set. (b) Mean top-move probability against accuracy on
+the clean set; points above the diagonal are overconfident.}
+\label{fig:overconf}
+\end{figure*}
+
+\section{Discussion and limitations}
+\textbf{Model selection for search-based players.} A 40-game pilot suggested the student was $+108$ Elo over Base; with
+100 games this fell to \num{old-distilledvsbase-elo}, and the order of control and student flipped between protocols.
+Only the pre-registered, pair-scored 600-game match gave a clear statement. Match-based evaluation needs either many
+games or sequential tests \cite{fishtest}.
+
+\textbf{Controls for distillation.} Comparing a student only with its starting point credits the teacher with gains
+that also come from more optimisation. A step-matched control is cheap relative to a wrong conclusion.
+
+\textbf{Tune the search before comparing networks.} A leaf weight set once, on one network, under a different
+protocol, was worth more than any network change we made, and it reordered the networks: the one whose value head was
+worst calibrated was hurt most by a search that relied on its value. Comparing networks inside a fixed, untuned search
+measures their fit to that search as much as their quality. At minimum, the search parameters that weigh the network's
+output should be re-tuned for each network, and the baseline re-tuned with them. Our own tuning was minimal, a
+one-dimensional sweep of 300 games, yet it was worth about \num{tuned-total} Elo, and after it no between-network
+difference was detectable. Engine developers do this routinely: Stockfish tunes many search and
+evaluation parameters jointly from match results with SPSA \cite{spall1992multivariate,fishtest}. The same care is
+needed when the object of study is the network rather than the engine.
+
+\textbf{Limitations.} The teacher differs from the control in recipe as well as size (Table~\ref{tab:recipe}), and
+there is only one teacher, so we cannot separate capacity from its value-loss weighting. The main matches used the
+default leaf weight, which we later found to be poorly chosen. The sweep tuned one parameter, for Base only, and its
+best value (0.3) was the lowest tried, so the optimum may be lower and may differ by network. We did not try $w=0$
+(material only): if it played as well as 0.3, the value heads would contribute little at this depth, which would
+also explain why value-head and distillation gains do not reach play; the matches at the tuned
+weight have 100--200 games and rule out only differences of about 40--50 Elo. Other pairings have 200 games, enough to
+detect differences of about 30--40 Elo but not smaller ones; the pooled student--control estimate is post hoc; the
+checkpoint matches are small. The engine is shallow (1{,}000 nodes,
+depth about 2), so the conclusions may not transfer to deep search. Ratings are relative to our own models; we report no
+absolute Elo.
+
+\section{Conclusion}
+On a fixed CPU budget, growing a chess network and distilling it back both improved held-out accuracy, and
+distillation did so reproducibly against a step-matched control. Neither produced a detectable gain in play once the
+search's leaf weight was tuned; that single setting was worth about \num{tuned-total} Elo, and at the
+default setting it made the grown network, whose value head was worst calibrated against real outcomes, look weakest.
+With one teacher and a few settings these explanations are consistent with the data rather than proven. Measuring
+strength with controlled matches, and tuning the search alongside the network, changed what we concluded.
+
+\section*{Reproducibility}
+Code, the pre-registration note, all game records and the rating analysis are available at
+\url{https://github.com/revanth121212/tune-the-search}; model weights are available on request. Training settings are in
+Table~\ref{tab:recipe}, search and match settings in \S\ref{sec:protocol}, and data months and filters in the Setup
+section.
+
+\section*{Acknowledgements}
+Experiments, code and drafting were carried out with the assistance of an AI coding assistant (Claude, Anthropic);
+the author reviewed all results.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\onecolumn
+\section{Original 1-second matches}\label{app:old}
+\input{generated/tab_oldmatches.tex}
+Under the original protocol the joint ratings relative to Base are: control \num{oldjoint-control} (CI
+\num{oldjoint-control-ci}), student \num{oldjoint-distilled} (CI \num{oldjoint-distilled-ci}), teacher
+\num{oldjoint-teacher} (CI \num{oldjoint-teacher-ci}). Wall-clock limits mix network quality with speed: on an idle
+CPU a teacher forward pass costs \num{speed-teacher-forward_ms}\,ms against \num{speed-base-forward_ms}\,ms, giving about
+15\% fewer nodes per move (\num{speed-teacher-nodes_per_move} vs.\ \num{speed-base-nodes_per_move}) at the same mean
+depth. The two-brain rows (teacher for move ordering near the root, base network for leaves) come from a 40-game pilot.
+
+\section{Linear probes}\label{app:probes}
+\input{generated/tab_probes.tex}
+\begin{figure}[h]
+\centering\includegraphics[width=0.72\linewidth]{figs/probes.pdf}
+\caption{Probe AUC by relative depth with 95\% bootstrap bands. Dotted: probe on the input bits. Dashed grey: untrained
+network.}
+\label{fig:probes}
+\end{figure}
+We probe for three board concepts and Stockfish's verdict on the clean set. A piece is \emph{hanging} if the opponent
+attacks it and its own side does not defend it, an AND over three input bits per square, so a linear probe on the input
+does poorly (AUC \num{probe-input-own_piece_hanging}). An untrained network of the same shape reaches the same level
+(\num{probe-random-own_piece_hanging}), so random ReLU features do not explain the trained networks' higher values
+(\num{probe-base-own_piece_hanging}--\num{probe-distilled-own_piece_hanging} for one's own pieces,
+\num{probe-base-opp_piece_hanging}--\num{probe-distilled-opp_piece_hanging} for the opponent's). These gains are modest:
+the concept is only partly linearly decodable, and our definition ignores pins, x-rays and exchange values.
+Material balance is perfectly linear in the input (\num{probe-input-material_ahead}) and less decodable in every
+trained network (\num{probe-base-material_ahead}--\num{probe-distilled-material_ahead}), though more than in the random
+network (\num{probe-random-material_ahead}). Stockfish's verdict is more decodable in the trained networks
+(\num{probe-base-stockfish_says_winning}--\num{probe-distilled-stockfish_says_winning}) than in the input
+(\num{probe-input-stockfish_says_winning}) or the random network (\num{probe-random-stockfish_says_winning}).
+Differences among the four trained models are a few hundredths and do not track playing strength.
+\end{document}

@@ -1,0 +1,8 @@
+{"out": "out/old_ratings.json", "anchor": "base",
+ "pairings": {
+  "distilled vs base": {"a": "distilled", "b": "base", "files": ["match/d_1.json","match/d_2.json","match/p_db_1.json","match/p_db_2.json"]},
+  "teacher vs base": {"a": "teacher", "b": "base", "files": ["match/m1.json","match/m2.json","match/p_tb_1.json","match/p_tb_2.json"]},
+  "control vs base": {"a": "control", "b": "base", "files": ["match/p_cb_1.json","match/p_cb_2.json","match/p_cb_3.json"]},
+  "distilled vs control": {"a": "distilled", "b": "control", "files": ["match/p_dc_1.json","match/p_dc_2.json","match/p_dc_3.json"]},
+  "distilled vs teacher": {"a": "distilled", "b": "teacher", "files": ["match/p_dt_1.json","match/p_dt_2.json"]}},
+ "joint": ["distilled vs base","teacher vs base","control vs base","distilled vs control","distilled vs teacher"]}

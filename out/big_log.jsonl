@@ -1,0 +1,17 @@
+{"step": 1000, "loss": 5.0808, "policy_loss": 4.0797, "policy_acc": 0.1583, "value_loss": 1.0032, "value_acc": 0.4769, "lr": 0.001, "time": "2026-11-27T22:11:19"}
+{"step": 2000, "loss": 4.3655, "policy_loss": 3.4052, "policy_acc": 0.2115, "value_loss": 0.9895, "value_acc": 0.4786, "lr": 0.0009996442287522858, "time": "2026-11-27T22:15:04"}
+{"step": 3000, "loss": 4.1057, "policy_loss": 3.1595, "policy_acc": 0.2363, "value_loss": 0.9733, "value_acc": 0.4932, "lr": 0.000998577477556613, "time": "2026-11-27T22:18:25"}
+{"step": 4000, "loss": 3.9816, "policy_loss": 3.0149, "policy_acc": 0.2542, "value_loss": 0.9877, "value_acc": 0.4822, "lr": 0.000996801433165888, "time": "2026-11-27T22:22:04"}
+{"step": 5000, "loss": 3.8945, "policy_loss": 2.9432, "policy_acc": 0.2678, "value_loss": 0.9807, "value_acc": 0.4957, "lr": 0.00099431890387135, "time": "2026-11-27T22:25:31"}
+{"step": 6000, "loss": 3.8296, "policy_loss": 2.8586, "policy_acc": 0.2844, "value_loss": 0.9837, "value_acc": 0.4915, "lr": 0.0009911338150620863, "time": "2026-11-27T22:28:21"}
+{"step": 7000, "loss": 3.7541, "policy_loss": 2.8496, "policy_acc": 0.2756, "value_loss": 0.9862, "value_acc": 0.4945, "lr": 0.0009872512030181845, "time": "2026-11-27T22:31:00"}
+{"step": 8000, "loss": 3.7378, "policy_loss": 2.8001, "policy_acc": 0.2898, "value_loss": 0.9804, "value_acc": 0.4945, "lr": 0.0009826772069473392, "time": "2026-11-27T22:33:34"}
+{"step": 9000, "loss": 3.6862, "policy_loss": 2.7647, "policy_acc": 0.292, "value_loss": 0.9915, "value_acc": 0.4867, "lr": 0.0009774190592775022, "time": "2026-11-27T22:36:11"}
+{"step": 10000, "loss": 3.6386, "policy_loss": 2.7248, "policy_acc": 0.3068, "value_loss": 0.9782, "value_acc": 0.4983, "lr": 0.0009714850742209276, "time": "2026-11-27T22:38:52"}
+{"step": 11000, "loss": 3.6218, "policy_loss": 2.6753, "policy_acc": 0.3044, "value_loss": 0.9689, "value_acc": 0.5017, "lr": 0.000964884634627693, "time": "2026-11-27T22:41:32"}
+{"step": 12000, "loss": 3.5991, "policy_loss": 2.6747, "policy_acc": 0.3052, "value_loss": 0.9668, "value_acc": 0.5042, "lr": 0.0009576281771494855, "time": "2026-11-27T22:44:10"}
+{"step": 13000, "loss": 3.5449, "policy_loss": 2.6536, "policy_acc": 0.3138, "value_loss": 0.969, "value_acc": 0.5088, "lr": 0.0009497271757371094, "time": "2026-11-27T22:46:42"}
+{"step": 14000, "loss": 3.528, "policy_loss": 2.6311, "policy_acc": 0.3145, "value_loss": 0.9822, "value_acc": 0.5038, "lr": 0.0009411941234978123, "time": "2026-11-27T22:49:10"}
+{"step": 15000, "loss": 3.5195, "policy_loss": 2.6065, "policy_acc": 0.3195, "value_loss": 0.9859, "value_acc": 0.4913, "lr": 0.0009320425129411139, "time": "2026-11-27T22:51:37"}
+{"step": 16000, "loss": 3.4842, "policy_loss": 2.5902, "policy_acc": 0.3145, "value_loss": 0.9761, "value_acc": 0.5016, "lr": 0.0009222868146443759, "time": "2026-11-27T22:54:01"}
+{"step": 17000, "loss": 3.4716, "policy_loss": 2.5551, "policy_acc": 0.3268, "value_loss": 0.9667, "value_acc": 0.4998, "lr": 0.0009119424543718442, "time": "2026-11-27T22:56:37"}

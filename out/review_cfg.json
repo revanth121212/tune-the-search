@@ -1,0 +1,64 @@
+{
+ "pairings": {
+  "distilled-control": {
+   "a": "distilled",
+   "b": "control",
+   "files": [
+    "match/rv/rr_distilled-control_0.json",
+    "match/rv/rr_distilled-control_100.json",
+    "match/rv/rr_distilled-control_125.json",
+    "match/rv/rr_distilled-control_150.json",
+    "match/rv/rr_distilled-control_175.json",
+    "match/rv/rr_distilled-control_200.json",
+    "match/rv/rr_distilled-control_225.json",
+    "match/rv/rr_distilled-control_25.json",
+    "match/rv/rr_distilled-control_250.json",
+    "match/rv/rr_distilled-control_275.json",
+    "match/rv/rr_distilled-control_50.json",
+    "match/rv/rr_distilled-control_75.json"
+   ]
+  },
+  "teacher-control": {
+   "a": "teacher",
+   "b": "control",
+   "files": [
+    "match/rv/rr_teacher-control_0.json",
+    "match/rv/rr_teacher-control_25.json",
+    "match/rv/rr_teacher-control_50.json",
+    "match/rv/rr_teacher-control_75.json"
+   ]
+  },
+  "distilled-base": {
+   "a": "distilled",
+   "b": "base",
+   "files": [
+    "match/rv/rr_distilled-base_0.json",
+    "match/rv/rr_distilled-base_25.json",
+    "match/rv/rr_distilled-base_50.json",
+    "match/rv/rr_distilled-base_75.json"
+   ]
+  },
+  "control-base": {
+   "a": "control",
+   "b": "base",
+   "files": [
+    "match/rv/rr_control-base_0.json",
+    "match/rv/rr_control-base_25.json",
+    "match/rv/rr_control-base_50.json",
+    "match/rv/rr_control-base_75.json"
+   ]
+  }
+ },
+ "joint": [
+  "distilled-control",
+  "teacher-control",
+  "distilled-base",
+  "control-base"
+ ],
+ "anchor": "base",
+ "equivalence": {
+  "label": "distilled-control",
+  "margin": 35
+ },
+ "out": "out/review_ratings.json"
+}

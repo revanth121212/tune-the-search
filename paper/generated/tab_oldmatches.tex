@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering\footnotesize
+\caption{Original matches at 1\,s per move (wall clock), 50 five-move openings $\times$ 2 colours, re-scored with
+pentanomial intervals. $^\dagger$Two-brain rows: 20 openings, per-game normal approximation.}
+\label{tab:oldmatches}
+\setlength\tabcolsep{2.5pt}
+\begin{tabular}{lrccrc}
+\toprule
+Pairing & G & W/D/L & Penta. & $\Delta$Elo & 95\% CI \\
+\midrule
+Distilled vs.\ Base & 100 & 31/47/22 & 4/9/16/16/5 & $+$31.4 & [$-$22, $+$86] \\
+Control vs.\ Base & 100 & 31/55/14 & 2/7/15/24/2 & $+$59.6 & [$+$15, $+$106] \\
+Distilled vs.\ Control & 100 & 20/56/24 & 1/16/20/12/1 & $-$13.9 & [$-$56, $+$27] \\
+Teacher vs.\ Base & 100 & 17/49/34 & 4/20/17/7/2 & $-$59.6 & [$-$109, $-$13] \\
+Distilled vs.\ Teacher & 100 & 33/48/19 & 2/9/16/19/4 & $+$49.0 & [$+$1, $+$99] \\
+Two-brain, plies 0--1, vs.\ Base & 40 & 9/24/7 & -- & $+$17.0 & [$-$51, $+$87]$^\dagger$ \\
+Two-brain, all plies, vs.\ Base & 40 & 9/20/11 & -- & $-$17.0 & [$-$96, $+$59]$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}

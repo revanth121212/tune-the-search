@@ -1,0 +1,6 @@
+node match2.js ../bigbrain_res ../bigbrain 75 99 rv/rr_teacher-base_75.json
+node match2.js ../bigbrain_control2_s40000 ../bigbrain 0 24 rv/ck_control2_s40000_0.json
+node match2.js ../bigbrain_control2_s80000 ../bigbrain 0 24 rv/ck_control2_s80000_0.json
+node match2.js ../bigbrain_control2_s139793 ../bigbrain 0 24 rv/ck_control2_s139793_0.json
+node match2.js ../bigbrain_distill2_s40000 ../bigbrain 0 24 rv/ck_distill2_s40000_0.json
+node match2.js ../bigbrain_distill2_s80000 ../bigbrain 0 24 rv/ck_distill2_s80000_0.json

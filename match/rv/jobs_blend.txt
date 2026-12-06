@@ -1,0 +1,14 @@
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 0 24 rv/blend0.5_base-base_0.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 25 49 rv/blend0.5_base-base_25.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 50 74 rv/blend0.5_base-base_50.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 75 99 rv/blend0.5_base-base_75.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_control ../bigbrain 0 24 rv/blend0.5_control-base_0.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_control ../bigbrain 25 49 rv/blend0.5_control-base_25.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_control ../bigbrain 50 74 rv/blend0.5_control-base_50.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_control ../bigbrain 75 99 rv/blend0.5_control-base_75.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_distill ../bigbrain 0 24 rv/blend0.5_distill-base_0.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_distill ../bigbrain 25 49 rv/blend0.5_distill-base_25.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_distill ../bigbrain 50 74 rv/blend0.5_distill-base_50.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_distill ../bigbrain 75 99 rv/blend0.5_distill-base_75.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_res ../bigbrain 50 74 rv/blend0.5_teacher-base_50.json
+A_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain_res ../bigbrain 75 99 rv/blend0.5_teacher-base_75.json

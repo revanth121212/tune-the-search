@@ -1,0 +1,967 @@
+{
+ "pairings": {
+  "distilled-control": {
+   "a": "distilled",
+   "b": "control",
+   "games": 600,
+   "pairs": 300,
+   "wins": 161,
+   "draws": 301,
+   "losses": 138,
+   "score": 0.5192,
+   "elo": 13.3,
+   "ci_lo": -5.0,
+   "ci_hi": 31.7,
+   "los": 0.9231,
+   "penta": [
+    14,
+    61,
+    129,
+    80,
+    16
+   ],
+   "how": {
+    "repetition": 299,
+    "mate": 298,
+    "stalemate": 2,
+    "adjudicated-win": 1
+   }
+  },
+  "policy:distilled-control": {
+   "a": "distilled_policy",
+   "b": "control_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 51,
+   "draws": 112,
+   "losses": 37,
+   "score": 0.535,
+   "elo": 24.4,
+   "ci_lo": -7.1,
+   "ci_hi": 56.2,
+   "los": 0.9357,
+   "penta": [
+    5,
+    18,
+    38,
+    36,
+    3
+   ],
+   "how": {
+    "repetition": 81,
+    "stalemate": 20,
+    "mate": 88,
+    "insufficient": 11
+   }
+  },
+  "value:distilled-control": {
+   "a": "distilled_value",
+   "b": "control_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 76,
+   "draws": 54,
+   "losses": 70,
+   "score": 0.515,
+   "elo": 10.4,
+   "ci_lo": -27.7,
+   "ci_hi": 48.8,
+   "los": 0.7043,
+   "penta": [
+    10,
+    17,
+    42,
+    19,
+    12
+   ],
+   "how": {
+    "mate": 141,
+    "repetition": 54,
+    "adjudicated-win": 5
+   }
+  },
+  "teacher-control": {
+   "a": "teacher",
+   "b": "control",
+   "games": 200,
+   "pairs": 100,
+   "wins": 37,
+   "draws": 107,
+   "losses": 56,
+   "score": 0.4525,
+   "elo": -33.1,
+   "ci_lo": -70.4,
+   "ci_hi": 3.4,
+   "los": 0.0379,
+   "penta": [
+    10,
+    31,
+    34,
+    18,
+    7
+   ],
+   "how": {
+    "repetition": 107,
+    "mate": 93
+   }
+  },
+  "policy:teacher-control": {
+   "a": "teacher_policy",
+   "b": "control_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 33,
+   "draws": 126,
+   "losses": 41,
+   "score": 0.48,
+   "elo": -13.9,
+   "ci_lo": -42.6,
+   "ci_hi": 14.6,
+   "los": 0.1696,
+   "penta": [
+    4,
+    25,
+    48,
+    21,
+    2
+   ],
+   "how": {
+    "repetition": 84,
+    "stalemate": 29,
+    "mate": 74,
+    "insufficient": 13
+   }
+  },
+  "value:teacher-control": {
+   "a": "teacher_value",
+   "b": "control_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 44,
+   "draws": 73,
+   "losses": 83,
+   "score": 0.4025,
+   "elo": -68.6,
+   "ci_lo": -107.9,
+   "ci_hi": -31.0,
+   "los": 0.0002,
+   "penta": [
+    16,
+    33,
+    29,
+    18,
+    4
+   ],
+   "how": {
+    "mate": 126,
+    "repetition": 68,
+    "adjudicated-draw": 1,
+    "adjudicated-win": 1,
+    "insufficient": 4
+   }
+  },
+  "distilled-base": {
+   "a": "distilled",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 57,
+   "draws": 113,
+   "losses": 30,
+   "score": 0.5675,
+   "elo": 47.2,
+   "ci_lo": 17.9,
+   "ci_hi": 77.1,
+   "los": 0.9992,
+   "penta": [
+    0,
+    19,
+    42,
+    32,
+    7
+   ],
+   "how": {
+    "mate": 87,
+    "repetition": 110,
+    "insufficient": 2,
+    "stalemate": 1
+   }
+  },
+  "policy:distilled-base": {
+   "a": "distilled_policy",
+   "b": "base_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 60,
+   "draws": 113,
+   "losses": 27,
+   "score": 0.5825,
+   "elo": 57.9,
+   "ci_lo": 27.5,
+   "ci_hi": 89.1,
+   "los": 0.9999,
+   "penta": [
+    2,
+    15,
+    37,
+    40,
+    6
+   ],
+   "how": {
+    "repetition": 72,
+    "mate": 87,
+    "insufficient": 5,
+    "stalemate": 36
+   }
+  },
+  "value:distilled-base": {
+   "a": "distilled_value",
+   "b": "base_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 90,
+   "draws": 76,
+   "losses": 34,
+   "score": 0.64,
+   "elo": 100.0,
+   "ci_lo": 64.4,
+   "ci_hi": 137.7,
+   "los": 1.0,
+   "penta": [
+    1,
+    14,
+    32,
+    34,
+    19
+   ],
+   "how": {
+    "mate": 121,
+    "repetition": 74,
+    "insufficient": 2,
+    "adjudicated-win": 3
+   }
+  },
+  "control-base": {
+   "a": "control",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 44,
+   "draws": 104,
+   "losses": 52,
+   "score": 0.48,
+   "elo": -13.9,
+   "ci_lo": -45.0,
+   "ci_hi": 17.0,
+   "los": 0.1888,
+   "penta": [
+    5,
+    26,
+    45,
+    20,
+    4
+   ],
+   "how": {
+    "repetition": 104,
+    "mate": 96
+   }
+  },
+  "policy:control-base": {
+   "a": "control_policy",
+   "b": "base_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 53,
+   "draws": 130,
+   "losses": 17,
+   "score": 0.59,
+   "elo": 63.2,
+   "ci_lo": 35.5,
+   "ci_hi": 91.8,
+   "los": 1.0,
+   "penta": [
+    1,
+    11,
+    45,
+    37,
+    6
+   ],
+   "how": {
+    "insufficient": 7,
+    "repetition": 91,
+    "mate": 69,
+    "stalemate": 32,
+    "adjudicated-win": 1
+   }
+  },
+  "value:control-base": {
+   "a": "control_value",
+   "b": "base_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 82,
+   "draws": 70,
+   "losses": 48,
+   "score": 0.585,
+   "elo": 59.6,
+   "ci_lo": 20.3,
+   "ci_hi": 100.6,
+   "los": 0.9986,
+   "penta": [
+    6,
+    17,
+    32,
+    27,
+    18
+   ],
+   "how": {
+    "mate": 128,
+    "repetition": 69,
+    "insufficient": 1,
+    "adjudicated-win": 2
+   }
+  },
+  "teacher-base": {
+   "a": "teacher",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 43,
+   "draws": 100,
+   "losses": 57,
+   "score": 0.465,
+   "elo": -24.4,
+   "ci_lo": -56.6,
+   "ci_hi": 7.4,
+   "los": 0.0666,
+   "penta": [
+    9,
+    23,
+    42,
+    25,
+    1
+   ],
+   "how": {
+    "mate": 99,
+    "repetition": 100,
+    "adjudicated-win": 1
+   }
+  },
+  "policy:teacher-base": {
+   "a": "teacher_policy",
+   "b": "base_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 57,
+   "draws": 116,
+   "losses": 27,
+   "score": 0.575,
+   "elo": 52.5,
+   "ci_lo": 22.5,
+   "ci_hi": 83.3,
+   "los": 0.9997,
+   "penta": [
+    2,
+    15,
+    40,
+    37,
+    6
+   ],
+   "how": {
+    "repetition": 81,
+    "stalemate": 22,
+    "mate": 83,
+    "insufficient": 13,
+    "adjudicated-win": 1
+   }
+  },
+  "value:teacher-base": {
+   "a": "teacher_value",
+   "b": "base_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 34,
+   "draws": 111,
+   "losses": 55,
+   "score": 0.4475,
+   "elo": -36.6,
+   "ci_lo": -68.8,
+   "ci_hi": -5.0,
+   "los": 0.0115,
+   "penta": [
+    5,
+    37,
+    35,
+    20,
+    3
+   ],
+   "how": {
+    "repetition": 100,
+    "mate": 83,
+    "adjudicated-win": 6,
+    "insufficient": 11
+   }
+  },
+  "policy:distilled-teacher": {
+   "a": "distilled_policy",
+   "b": "teacher_policy",
+   "games": 200,
+   "pairs": 100,
+   "wins": 58,
+   "draws": 117,
+   "losses": 25,
+   "score": 0.5825,
+   "elo": 57.9,
+   "ci_lo": 27.1,
+   "ci_hi": 89.5,
+   "los": 0.9999,
+   "penta": [
+    1,
+    18,
+    35,
+    39,
+    7
+   ],
+   "how": {
+    "mate": 83,
+    "repetition": 75,
+    "insufficient": 16,
+    "stalemate": 26
+   }
+  },
+  "value:distilled-teacher": {
+   "a": "distilled_value",
+   "b": "teacher_value",
+   "games": 200,
+   "pairs": 100,
+   "wins": 69,
+   "draws": 89,
+   "losses": 42,
+   "score": 0.5675,
+   "elo": 47.2,
+   "ci_lo": 13.4,
+   "ci_hi": 81.9,
+   "los": 0.997,
+   "penta": [
+    4,
+    17,
+    36,
+    34,
+    9
+   ],
+   "how": {
+    "mate": 108,
+    "repetition": 87,
+    "adjudicated-win": 3,
+    "insufficient": 2
+   }
+  },
+  "blend0.9:teacher-base": {
+   "a": "teacher_blend0.9",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 11,
+   "draws": 48,
+   "losses": 41,
+   "score": 0.35,
+   "elo": -107.5,
+   "ci_lo": -160.4,
+   "ci_hi": -59.2,
+   "los": 0.0,
+   "penta": [
+    9,
+    19,
+    15,
+    7,
+    0
+   ],
+   "how": {
+    "mate": 52,
+    "repetition": 48
+   }
+  },
+  "rep:distilled2-control2": {
+   "a": "distilled2",
+   "b": "control2",
+   "games": 200,
+   "pairs": 100,
+   "wins": 58,
+   "draws": 99,
+   "losses": 43,
+   "score": 0.5375,
+   "elo": 26.1,
+   "ci_lo": -6.9,
+   "ci_hi": 59.6,
+   "los": 0.9394,
+   "penta": [
+    4,
+    23,
+    32,
+    36,
+    5
+   ],
+   "how": {
+    "mate": 101,
+    "repetition": 99
+   }
+  },
+  "ck:control2_s40000-base": {
+   "a": "control2_s40000",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 30,
+   "draws": 46,
+   "losses": 24,
+   "score": 0.53,
+   "elo": 20.9,
+   "ci_lo": -27.5,
+   "ci_hi": 70.1,
+   "los": 0.8013,
+   "penta": [
+    3,
+    12,
+    12,
+    22,
+    1
+   ],
+   "how": {
+    "mate": 54,
+    "repetition": 46
+   }
+  },
+  "ck:control2_s80000-base": {
+   "a": "control2_s80000",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 25,
+   "draws": 49,
+   "losses": 26,
+   "score": 0.495,
+   "elo": -3.5,
+   "ci_lo": -45.6,
+   "ci_hi": 38.5,
+   "los": 0.4353,
+   "penta": [
+    1,
+    14,
+    22,
+    11,
+    2
+   ],
+   "how": {
+    "mate": 51,
+    "repetition": 49
+   }
+  },
+  "ck:control2_s139793-base": {
+   "a": "control2_s139793",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 31,
+   "draws": 47,
+   "losses": 22,
+   "score": 0.545,
+   "elo": 31.4,
+   "ci_lo": -15.1,
+   "ci_hi": 78.9,
+   "los": 0.907,
+   "penta": [
+    1,
+    14,
+    12,
+    21,
+    2
+   ],
+   "how": {
+    "repetition": 47,
+    "mate": 53
+   }
+  },
+  "ck:distill2_s40000-base": {
+   "a": "distill2_s40000",
+   "b": "base",
+   "games": 100,
+   "pairs": 50,
+   "wins": 25,
+   "draws": 54,
+   "losses": 21,
+   "score": 0.52,
+   "elo": 13.9,
+   "ci_lo": -27.2,
+   "ci_hi": 55.5,
+   "los": 0.7463,
+   "penta": [
+    1,
+    12,
+    20,
+    16,
+    1
+   ],
+   "how": {
+    "repetition": 54,
+    "mate": 46
+   }
+  },
+  "ck:distill2_s80000-base": {
+   "a": "distill2_s80000",
+   "b": "base",
+   "games": 70,
+   "pairs": 35,
+   "wins": 13,
+   "draws": 44,
+   "losses": 13,
+   "score": 0.5,
+   "elo": -0.0,
+   "ci_lo": -46.6,
+   "ci_hi": 46.6,
+   "los": 0.5,
+   "penta": [
+    0,
+    10,
+    16,
+    8,
+    1
+   ],
+   "how": {
+    "mate": 26,
+    "repetition": 44
+   }
+  },
+  "ck:distill2_s139793-base": {
+   "a": "distill2_s139793",
+   "b": "base",
+   "games": 33,
+   "pairs": 16,
+   "wins": 9,
+   "draws": 12,
+   "losses": 12,
+   "score": 0.4375,
+   "elo": -43.7,
+   "ci_lo": -121.0,
+   "ci_hi": 29.5,
+   "los": 0.1215,
+   "penta": [
+    1,
+    5,
+    7,
+    3,
+    0
+   ],
+   "how": {
+    "mate": 21,
+    "insufficient": 1,
+    "repetition": 11
+   }
+  },
+  "w05:base-base": {
+   "a": "base_w05",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 84,
+   "draws": 94,
+   "losses": 22,
+   "score": 0.655,
+   "elo": 111.4,
+   "ci_lo": 78.1,
+   "ci_hi": 146.8,
+   "los": 1.0,
+   "penta": [
+    2,
+    7,
+    34,
+    41,
+    16
+   ],
+   "how": {
+    "mate": 106,
+    "repetition": 94
+   }
+  },
+  "w05:control-base": {
+   "a": "control_w05",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 78,
+   "draws": 101,
+   "losses": 21,
+   "score": 0.6425,
+   "elo": 101.8,
+   "ci_lo": 67.7,
+   "ci_hi": 138.0,
+   "los": 1.0,
+   "penta": [
+    2,
+    10,
+    33,
+    39,
+    16
+   ],
+   "how": {
+    "repetition": 101,
+    "mate": 99
+   }
+  },
+  "w05:distill-base": {
+   "a": "distilled_w05",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 72,
+   "draws": 111,
+   "losses": 17,
+   "score": 0.6375,
+   "elo": 98.1,
+   "ci_lo": 66.4,
+   "ci_hi": 131.5,
+   "los": 1.0,
+   "penta": [
+    1,
+    10,
+    35,
+    41,
+    13
+   ],
+   "how": {
+    "repetition": 111,
+    "mate": 89
+   }
+  },
+  "w05:teacher-base": {
+   "a": "teacher_w05",
+   "b": "base",
+   "games": 200,
+   "pairs": 100,
+   "wins": 79,
+   "draws": 95,
+   "losses": 26,
+   "score": 0.6325,
+   "elo": 94.3,
+   "ci_lo": 58.6,
+   "ci_hi": 132.1,
+   "los": 1.0,
+   "penta": [
+    3,
+    12,
+    30,
+    39,
+    16
+   ],
+   "how": {
+    "mate": 105,
+    "repetition": 95
+   }
+  },
+  "sweep0.3:base-base05": {
+   "a": "base_w03",
+   "b": "base_w05",
+   "games": 100,
+   "pairs": 50,
+   "wins": 40,
+   "draws": 51,
+   "losses": 9,
+   "score": 0.655,
+   "elo": 111.4,
+   "ci_lo": 76.8,
+   "ci_hi": 148.2,
+   "los": 1.0,
+   "penta": [
+    0,
+    1,
+    21,
+    24,
+    4
+   ],
+   "how": {
+    "mate": 49,
+    "insufficient": 1,
+    "repetition": 50
+   }
+  },
+  "sweep0.4:base-base05": {
+   "a": "base_w04",
+   "b": "base_w05",
+   "games": 100,
+   "pairs": 50,
+   "wins": 33,
+   "draws": 49,
+   "losses": 18,
+   "score": 0.575,
+   "elo": 52.5,
+   "ci_lo": 9.4,
+   "ci_hi": 97.3,
+   "los": 0.9916,
+   "penta": [
+    1,
+    7,
+    22,
+    16,
+    4
+   ],
+   "how": {
+    "repetition": 49,
+    "mate": 51
+   }
+  },
+  "sweep0.6:base-base05": {
+   "a": "base_w06",
+   "b": "base_w05",
+   "games": 100,
+   "pairs": 50,
+   "wins": 17,
+   "draws": 53,
+   "losses": 30,
+   "score": 0.435,
+   "elo": -45.4,
+   "ci_lo": -90.5,
+   "ci_hi": -1.9,
+   "los": 0.0204,
+   "penta": [
+    2,
+    19,
+    22,
+    4,
+    3
+   ],
+   "how": {
+    "repetition": 53,
+    "mate": 47
+   }
+  },
+  "w03:distilled-control": {
+   "a": "distilled_w03",
+   "b": "control_w03",
+   "games": 200,
+   "pairs": 100,
+   "wins": 50,
+   "draws": 107,
+   "losses": 43,
+   "score": 0.5175,
+   "elo": 12.2,
+   "ci_lo": -20.1,
+   "ci_hi": 44.6,
+   "los": 0.7704,
+   "penta": [
+    3,
+    25,
+    41,
+    24,
+    7
+   ],
+   "how": {
+    "repetition": 107,
+    "mate": 93
+   }
+  },
+  "w03:control-base": {
+   "a": "control_w03",
+   "b": "base_w03",
+   "games": 100,
+   "pairs": 50,
+   "wins": 27,
+   "draws": 47,
+   "losses": 26,
+   "score": 0.505,
+   "elo": 3.5,
+   "ci_lo": -38.5,
+   "ci_hi": 45.6,
+   "los": 0.5647,
+   "penta": [
+    2,
+    11,
+    22,
+    14,
+    1
+   ],
+   "how": {
+    "repetition": 47,
+    "mate": 53
+   }
+  },
+  "w03:distilled-base": {
+   "a": "distilled_w03",
+   "b": "base_w03",
+   "games": 100,
+   "pairs": 50,
+   "wins": 21,
+   "draws": 62,
+   "losses": 17,
+   "score": 0.52,
+   "elo": 13.9,
+   "ci_lo": -26.1,
+   "ci_hi": 54.3,
+   "los": 0.7525,
+   "penta": [
+    1,
+    10,
+    25,
+    12,
+    2
+   ],
+   "how": {
+    "repetition": 62,
+    "mate": 38
+   }
+  },
+  "w03:teacher-base": {
+   "a": "teacher_w03",
+   "b": "base_w03",
+   "games": 100,
+   "pairs": 50,
+   "wins": 19,
+   "draws": 58,
+   "losses": 23,
+   "score": 0.48,
+   "elo": -13.9,
+   "ci_lo": -59.9,
+   "ci_hi": 31.7,
+   "los": 0.2745,
+   "penta": [
+    4,
+    10,
+    24,
+    10,
+    2
+   ],
+   "how": {
+    "mate": 41,
+    "repetition": 58,
+    "adjudicated-win": 1
+   }
+  }
+ },
+ "joint": {
+  "base": {
+   "elo": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "control": {
+   "elo": 7.0,
+   "ci_lo": -14.5,
+   "ci_hi": 26.6
+  },
+  "distilled": {
+   "elo": 27.0,
+   "ci_lo": 5.5,
+   "ci_hi": 48.0
+  },
+  "teacher": {
+   "elo": -25.2,
+   "ci_lo": -48.7,
+   "ci_hi": 0.1
+  }
+ },
+ "equivalence": {
+  "label": "distilled-control",
+  "margin": 35,
+  "ci90_lo": -2.0,
+  "ci90_hi": 28.7,
+  "equivalent": true
+ }
+}

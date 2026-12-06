@@ -1,0 +1,2 @@
+two-brain (bigger brain chooses the first 2 moves deep, fast brain does the rest) vs current: 9 wins, 24 draws, 7 losses of 40 -> 52.5%, about 17 Elo
+two-brain (bigger brain chooses moves everywhere, fast brain judges) vs current: 9 wins, 20 draws, 11 losses of 40 -> 47.5%, about -17 Elo

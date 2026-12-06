@@ -1,0 +1,223 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,natbib}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setcitestyle{numbers,square}
+\input{generated/numbers.tex}
+
+\title{\textbf{Offline Gains Are Not Playing Strength:}\\ Growing, Distilling and Probing a Small Chess Network on a CPU}
+\author{[Author Name]\\ \small Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We train a 12.4M-parameter multilayer perceptron to predict moves and win/draw/loss values for chess from 22.7M positions
+of strong human games and 2M Stockfish-labelled positions, entirely on a laptop CPU, and study three common ways to
+improve it under a fixed budget. (1)~\emph{Growing} it into a 24.9M-parameter network with function-preserving residual
+layers improves held-out value error and move accuracy, yet the grown network plays \emph{worse} inside the same search
+(\num{teachervsbase-elo} Elo, 95\% CI \num{teachervsbase-ci}, 100 games). (2)~\emph{Distilling} the grown network back
+into the small architecture produces a student that beats its teacher head-to-head (\num{distilledvsteacher-elo} Elo,
+CI \num{distilledvsteacher-ci}) and is the best or tied-best model on every offline metric. (3)~However, a \emph{compute-matched
+control}, trained identically for the same 139{,}793 steps but without the teacher, plays as well as the student
+(\num{distilledvscontrol-elo} Elo for the student, CI \num{distilledvscontrol-ci}) and beats the original network by
+\num{controlvsbase-elo} Elo. Distillation thus improved every offline metric we measured without a detectable gain in
+play; the playing gain came from additional training. Across the four models, offline rankings did not predict playing
+strength. Linear probes show the networks compute a ``hanging piece'' concept absent from the linear structure of the
+input, peaking in middle layers, and that they discard exact material counts.
+\end{abstract}
+
+\section{Introduction}
+Neural chess engines pair a learned evaluator with search \cite{silver2018general,nasu2018nnue}. On commodity hardware
+the evaluator must be cheap enough to be called hundreds of times per move, so practitioners improve it by training
+longer, by scaling it up, or by distilling a larger model into a deployable one \cite{hinton2015distilling}. These
+choices are usually judged by held-out loss or accuracy. In a game-playing system, however, the quantity that matters is
+strength \emph{inside a search}.
+
+We report a small, fully reproducible case study run on a laptop CPU with no GPU, and find that held-out metrics were an
+unreliable guide. Our contributions:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item \textbf{A bigger network played worse.} A network grown to twice the size, initialised to compute exactly the
+small network's function \cite{chen2016net2net} and then trained further, improves offline value and move accuracy but
+loses to the small network by about 60 Elo. Search speed does not explain this.
+\item \textbf{The student beat its teacher.} Distilling the grown network back into the small architecture yields a
+student that outperforms its teacher offline and in direct play.
+\item \textbf{A compute-matched control changes the interpretation.} Without the teacher, the same amount of extra
+training produces equal playing strength. Without this control we would have credited distillation with a gain it did
+not cause.
+\item \textbf{What the networks represent.} Linear probes and single-neuron analysis locate tactical and evaluative
+concepts across depth.
+\end{enumerate}
+
+\section{Related work}
+\textbf{Neural chess.} AlphaZero learns policy and value networks by self-play \cite{silver2018general}; NNUE makes
+evaluation cheap enough for deep alpha-beta search \cite{nasu2018nnue}. Supervised networks trained on human games can
+predict human moves \cite{mcilroy2020aligning}, and large transformers trained on Stockfish annotations reach strong play
+even without search \cite{ruoss2024amortized}. We work at a much smaller scale with a plain MLP.
+\textbf{Distillation.} Soft targets transfer ``dark knowledge'' \cite{hinton2015distilling}; born-again students can
+surpass same-size teachers \cite{furlanello2018born}; large capacity gaps can hurt \cite{mirzadeh2020improved}; and
+student--teacher fidelity is often low even when students generalise well \cite{stanton2021does}. A control that
+receives the same extra training without the teacher is the comparison we add.
+\textbf{Probing.} Linear probes measure what is linearly decodable from a layer \cite{alain2016understanding};
+\citet{mcgrath2022acquisition} used them to trace human chess concepts through AlphaZero.
+
+\section{Setup}
+\subsection{Data}
+We use games from the Lichess Elite Database \cite{lichesselite} (June--December 2020, base time $\geq$ 3 minutes,
+8\% of positions sampled) and the historical games of 30 world-class players (50\% sampled), giving
+22.7M training positions. Each position stores the move played and the final result from the mover's perspective.
+For 2.0M positions we additionally record Stockfish's \cite{stockfish} win/draw/loss estimate after a 5{,}000-node search.
+The last 2\% of every file is held out; all offline numbers are on held-out positions.
+
+\subsection{Input encoding}
+A position is 909 binary features from the side to move's perspective (the board is mirrored for Black): 768 piece-square
+bits (own and opponent's six piece types), 128 attack-map bits (squares attacked by each side), 4 castling rights,
+8 en-passant files and an in-check bit. Which piece attacks which, and whether a piece is defended, are \emph{not} given.
+
+\subsection{Models}
+\textbf{Base.} An MLP $909\to2048\to2048\to1024$ with ReLU, a policy head over $64\times64$ from-to moves and a
+3-way win/draw/loss value head; 12.4M parameters. It was trained in two stages with AdamW \cite{loshchilov2019decoupled}
+(batch 512): 17k steps on game data (policy on all moves, value on results), then 60k steps mixing game and
+Stockfish-labelled positions, where the policy learns only moves by the side that went on to win or draw and the value
+target is $0.85\cdot$Stockfish $+\,0.15\cdot$result.
+
+\textbf{Teacher (grown).} We insert three residual layers $h \mapsto \mathrm{ReLU}(h + Wh + b)$ \cite{he2016deep} of
+width 2048 between the base network's second and third layers, initialised to $W=0,b=0$. Because the incoming activations
+are non-negative, $\mathrm{ReLU}(h)=h$ and the grown network computes exactly the base function at initialisation
+(maximum output difference 0, verified), in the spirit of Net2Net \cite{chen2016net2net}. It has 24.9M parameters and
+was trained for 143k further steps (10 CPU hours) with the base stage-2 objective.
+
+\textbf{Distilled student.} Starting from the base weights, the 12.4M student is trained for 139{,}793 steps
+(8 CPU hours; 500-step warm-up, then cosine decay from $3\cdot10^{-4}$) on
+\begin{align*}
+\mathcal{L} &= \tfrac12\,\mathrm{CE}(\text{played move}) + \tfrac12\,\mathrm{CE}(p_T,\, p_S)\\
+&\quad + \mathrm{CE}\!\big(\tfrac12 v_T + \tfrac12 v^\star,\; v_S\big),
+\end{align*}
+where $p_T, v_T$ are the teacher's move distribution and win/draw/loss probabilities, and $v^\star$ is the game result
+(game positions) or the Stockfish target (labelled positions). The hard policy term uses only winners' and drawers' moves.
+
+\textbf{Control.} Identical to the student (initialisation, data stream, optimiser, schedule and step count) with the
+teacher's terms removed: $\mathcal{L}=\mathrm{CE}(\text{played move})+\mathrm{CE}(v^\star, v_S)$.
+Differences between student and control are attributable to the teacher rather than to extra training.
+
+\subsection{Search and match protocol}
+All networks play inside the same engine: iterative-deepening alpha-beta with a transposition table, where the policy
+orders moves and prunes all but the top few at each depth (captures and early checks are always kept), and leaves are
+scored as $0.7\,(P(\text{win})-P(\text{loss})) + 0.3\tanh(q/6)$, with $q$ a capture-only quiescence search on material.
+Each engine gets 1\,s per move. Matches start from 50 fixed five-move openings, each played with both colours
+(100 games); games longer than 200 plies are adjudicated by material ($\pm3$). The two-brain rows come from an earlier
+experiment on the first 20 openings (40 games).
+
+\section{Results}
+\input{generated/tab_offline.tex}
+\input{generated/tab_matches.tex}
+
+\subsection{Offline accuracy}
+Table~\ref{tab:offline} ranks the models consistently: distilled $>$ teacher $\approx$ control $>$ base. The student is
+best on every policy metric (top-1 \num{distilled-policy_top1_all}\%, top-5 \num{distilled-policy_top5_all}\%, NLL
+\num{distilled-policy_nll_winners}) and matches the teacher's value error (\num{distilled-value_mae_vs_stockfish} vs.\
+\num{teacher-value_mae_vs_stockfish}) at half the size. Against the control, which saw the same positions for the same
+number of steps, distillation improves top-1 accuracy from \num{control-policy_top1_all} to
+\num{distilled-policy_top1_all}\%, NLL from \num{control-policy_nll_winners} to \num{distilled-policy_nll_winners} and
+value error from \num{control-value_mae_vs_stockfish} to \num{distilled-value_mae_vs_stockfish}. The training curves
+(Figure~\ref{fig:curves}) show the gap from early on. By offline metrics alone, distillation is a clear success.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figs/curves.pdf}
+\caption{Held-out top-1 accuracy and value error during student and control training (8{,}192 random held-out positions
+per point, hence the noise). Dashed: final base and teacher on the fixed evaluation set of Table~\ref{tab:offline}.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Playing strength}
+The match results (Table~\ref{tab:matches}, Figure~\ref{fig:matches}) rank the models differently:
+control $\approx$ distilled $>$ base $>$ teacher.
+
+\textbf{The grown teacher plays worse} than the network it was grown from (\num{teachervsbase-elo} Elo, LOS
+\num{teachervsbase-los}\%), despite better value error and top-1 accuracy. Using it only for move ordering near the root
+while the base network evaluates leaves gives no clear gain either.
+
+\textbf{The student beats its teacher} directly (W/D/L \num{distilledvsteacher-wins}/\num{distilledvsteacher-draws}/%
+\num{distilledvsteacher-losses}, \num{distilledvsteacher-elo} Elo, LOS \num{distilledvsteacher-los}\%).
+
+\textbf{But distillation is not why.} The control beats the base network by \num{controlvsbase-elo} Elo
+(CI \num{controlvsbase-ci}), at least as much as the student does (\num{distilledvsbase-elo}, CI
+\num{distilledvsbase-ci}), and the student--control match is level (W/D/L \num{distilledvscontrol-wins}/%
+\num{distilledvscontrol-draws}/\num{distilledvscontrol-losses}, \num{distilledvscontrol-elo} Elo, CI
+\num{distilledvscontrol-ci}). The improvement in play comes from 140k further steps of training on the same data; the
+teacher's soft targets add offline accuracy but no measurable strength. Our 40-game pilot had suggested a +108 Elo gain
+for the student over the base network; with 100 games that estimate fell to \num{distilledvsbase-elo} and lost its
+significance, a cautionary example of small-sample match results.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.95\linewidth]{figs/matches.pdf}
+\caption{Elo differences with 95\% intervals.}
+\label{fig:matches}
+\end{figure}
+
+\textbf{Why did the bigger network lose?} The usual explanation, fewer nodes per second, does not account for it. On an
+idle CPU a teacher forward pass costs \num{speed-teacher-forward_ms}\,ms vs.\ \num{speed-base-forward_ms}\,ms, but
+legal-move generation dominates search cost: the teacher searches only about 15\% fewer nodes
+(\num{speed-teacher-nodes_per_move} vs.\ \num{speed-base-nodes_per_move} per move) and reaches the same mean depth
+(\num{speed-teacher-avg_depth} vs.\ \num{speed-base-avg_depth}; six opening positions). Policy calibration is not a
+sufficient explanation either: the teacher's NLL (\num{teacher-policy_nll_winners}) is worse than the base network's
+(\num{base-policy_nll_winners}), but so is the control's (\num{control-policy_nll_winners}), and the control plays
+better than the base. We do not have a confirmed mechanism. Plausible candidates are the interaction between the value
+scale and the fixed 0.7/0.3 blend with quiescence, which was tuned on the base network, and errors concentrated in the
+positions a shallow search actually reaches, which a random held-out sample does not weight.
+
+\textbf{Absolute strength.} As a coarse anchor, in 20-game matches against Stockfish limited to \texttt{UCI\_Elo}=1400
+at 1\,s per move, the base network scored 23\% and the student 38\%, i.e.\ roughly 1200 and 1300 on Stockfish's
+internal scale. These carry wide uncertainty and are not human ratings.
+
+\input{generated/tab_probes.tex}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.85\linewidth]{figs/probes.pdf}
+\caption{Linear-probe AUC by relative depth. Dotted: the same probe on the input bits.}
+\label{fig:probes}
+\end{figure*}
+
+\subsection{What the networks learned}
+We define concepts directly from the board: a piece is \emph{hanging} if it is attacked by the opponent and not defended
+by its own side. This is an AND over three input bits on the same square, so a linear probe on the input does poorly
+(Table~\ref{tab:probes}). All networks compute it: probe AUC rises well above the input baseline by the second hidden
+layer (Figure~\ref{fig:probes}), and it is most decodable in the middle of the network, partly fading towards the
+output. Stockfish's verdict, never shown as an input, becomes more decodable with depth. Exact material balance is
+perfectly linear in the input (AUC 0.999) yet \emph{less} decodable inside every network (about 0.92--0.96): the networks
+transform raw material into outcome-relevant features rather than preserving it. In the deeper teacher the hanging-piece
+concept peaks at layer 2 of 6 and decays through the added residual layers, while its verdict feature keeps improving.
+The best single neurons are much stronger for the verdict than for hanging pieces, suggesting the tactical concept is
+distributed rather than carried by individual units. About a third of last-layer units are dead on held-out data. Probe
+differences between the four models are small (typically 0.01--0.03 AUC) and, like the offline metrics, do not track
+playing strength.
+
+\section{Discussion and limitations}
+\textbf{Offline metrics as a proxy.} The two orderings, offline (distilled $>$ teacher $\approx$ control $>$ base) and in
+play (control $\approx$ distilled $>$ base $>$ teacher), disagree on three of the four models. A pruning search consumes
+the policy's ranking of a handful of moves and the values of the positions it actually reaches, which differ from average
+accuracy on a random sample of human positions. Model selection for search-based players should therefore use matches
+with enough games; here, 40 games were not enough.
+
+\textbf{Controls for distillation.} Comparing a distilled student only with its starting point can attribute to the
+teacher a gain that comes from additional optimisation. A compute-matched control is cheap relative to the cost of a
+wrong conclusion.
+
+\textbf{Limitations.} One training run per condition (no seeds); 100-game matches give 95\% intervals of roughly
+$\pm$50 Elo, so smaller effects are not resolved; the engine is shallow (depth $\approx$2), so conclusions may not
+transfer to deep search; the evaluation blend was tuned only on the base network; the hanging-piece definition ignores
+pins, x-rays and exchange values; and the absolute Elo anchor is coarse.
+
+\section{Conclusion}
+On a fixed CPU budget, growing a chess network made it more accurate but a weaker player; distilling it back produced a
+student that beat its teacher, yet a compute-matched control matched the student's strength without any teacher.
+Held-out metrics consistently favoured interventions that did not improve play. For search-based game players,
+compute-matched controls and adequately powered matches are needed to know what actually helped.
+
+\section*{Acknowledgements}
+Experiments, code and drafting were carried out with the assistance of an AI coding assistant (Claude, Anthropic);
+the author reviewed all results.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

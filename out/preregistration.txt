@@ -1,0 +1,5 @@
+Pre-registered 2026-12-05 08:28 IST, before any revised-protocol game was played.
+Equivalence test, distilled vs control (600 games, fixed 1000 nodes/move, openings 0-299 of data/openings.json):
+  margin = +/-35 Elo; method = TOST at alpha 0.05 (90% pentanomial CI must lie inside [-35, +35]).
+  Wording if equivalent: "no difference larger than 35 Elo". If not: report the interval and say the test is inconclusive.
+Primary rating analysis: joint Bradley-Terry fit over the 4-model round robin (base anchored at 0), bootstrap over opening pairs.

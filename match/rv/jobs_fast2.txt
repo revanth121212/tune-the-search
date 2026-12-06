@@ -1,0 +1,16 @@
+node match2.js ../bigbrain_distill2 ../bigbrain_control2 0 24 rv/rep_distill2-control2_0.json
+node match2.js ../bigbrain_distill2 ../bigbrain_control2 25 49 rv/rep_distill2-control2_25.json
+node match2.js ../bigbrain_distill2 ../bigbrain_control2 50 74 rv/rep_distill2-control2_50.json
+node match2.js ../bigbrain_distill2 ../bigbrain_control2 75 99 rv/rep_distill2-control2_75.json
+node match2.js ../bigbrain_control2_s40000 ../bigbrain 0 24 rv/ck_control2_s40000_0.json
+node match2.js ../bigbrain_control2_s40000 ../bigbrain 25 49 rv/ck_control2_s40000_25.json
+node match2.js ../bigbrain_control2_s80000 ../bigbrain 0 24 rv/ck_control2_s80000_0.json
+node match2.js ../bigbrain_control2_s80000 ../bigbrain 25 49 rv/ck_control2_s80000_25.json
+node match2.js ../bigbrain_control2_s139793 ../bigbrain 0 24 rv/ck_control2_s139793_0.json
+node match2.js ../bigbrain_control2_s139793 ../bigbrain 25 49 rv/ck_control2_s139793_25.json
+node match2.js ../bigbrain_distill2_s40000 ../bigbrain 0 24 rv/ck_distill2_s40000_0.json
+node match2.js ../bigbrain_distill2_s40000 ../bigbrain 25 49 rv/ck_distill2_s40000_25.json
+node match2.js ../bigbrain_distill2_s80000 ../bigbrain 0 24 rv/ck_distill2_s80000_0.json
+node match2.js ../bigbrain_distill2_s80000 ../bigbrain 25 49 rv/ck_distill2_s80000_25.json
+node match2.js ../bigbrain_distill2_s139793 ../bigbrain 0 24 rv/ck_distill2_s139793_0.json
+node match2.js ../bigbrain_distill2_s139793 ../bigbrain 25 49 rv/ck_distill2_s139793_25.json

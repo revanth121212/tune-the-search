@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+node_modules/
+data/*
+!data/openings.json
+bigbrain*/
+*.pt
+*.bak*
+*.blg
+*.log

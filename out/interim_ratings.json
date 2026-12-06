@@ -1,0 +1,63 @@
+{
+ "pairings": {
+  "distilled-control": {
+   "a": "distilled",
+   "b": "control",
+   "games": 600,
+   "pairs": 300,
+   "wins": 161,
+   "draws": 301,
+   "losses": 138,
+   "score": 0.5192,
+   "elo": 13.3,
+   "ci_lo": -5.0,
+   "ci_hi": 31.7,
+   "los": 0.9231,
+   "penta": [
+    14,
+    61,
+    129,
+    80,
+    16
+   ],
+   "how": {
+    "repetition": 299,
+    "mate": 298,
+    "stalemate": 2,
+    "adjudicated-win": 1
+   }
+  },
+  "teacher-control": {
+   "a": "teacher",
+   "b": "control",
+   "games": 200,
+   "pairs": 100,
+   "wins": 37,
+   "draws": 107,
+   "losses": 56,
+   "score": 0.4525,
+   "elo": -33.1,
+   "ci_lo": -70.4,
+   "ci_hi": 3.4,
+   "los": 0.0379,
+   "penta": [
+    10,
+    31,
+    34,
+    18,
+    7
+   ],
+   "how": {
+    "repetition": 107,
+    "mate": 93
+   }
+  }
+ },
+ "equivalence": {
+  "label": "distilled-control",
+  "margin": 35,
+  "ci90_lo": -2.0,
+  "ci90_hi": 28.7,
+  "equivalent": true
+ }
+}

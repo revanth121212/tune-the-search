@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\setlength\tabcolsep{4pt}
+\caption{Head-to-head matches at a fixed 1{,}000 nodes per move from level openings of an unseen month (each opening
+played twice with colours swapped). W/D/L from the first-named engine's side. Pentanomial: number of opening pairs in
+which the first engine scored 0, \textonehalf, 1, 1\textonehalf, 2. $\Delta$Elo and its 95\% interval are computed on
+pair scores (pentanomial variance). Draws by type: repetition / stalemate or insufficient material / adjudicated.
+The last row replays the main pairing with the second training runs (different data order).}
+\label{tab:matches}
+\begin{tabular}{lrccrcrc}
+\toprule
+Pairing & Games & W/D/L & Pentanomial & $\Delta$Elo & 95\% CI & LOS (\%) & Draw types \\
+\midrule
+Distilled vs.\ Control & 600 & 161/301/138 & 14/61/129/80/16 & $+$13.3 & [$-$5, $+$32] & 92.3 & 299/2/0 \\
+Teacher vs.\ Control & 200 & 37/107/56 & 10/31/34/18/7 & $-$33.1 & [$-$70, $+$3] & 3.8 & 107/0/0 \\
+Distilled vs.\ Base & 200 & 57/113/30 & 0/19/42/32/7 & $+$47.2 & [$+$18, $+$77] & 99.9 & 110/3/0 \\
+Control vs.\ Base & 200 & 44/104/52 & 5/26/45/20/4 & $-$13.9 & [$-$45, $+$17] & 18.9 & 104/0/0 \\
+Teacher vs.\ Base & 200 & 43/100/57 & 9/23/42/25/1 & $-$24.4 & [$-$57, $+$7] & 6.7 & 100/0/0 \\
+Distilled vs.\ Control, run 2 & 200 & 58/99/43 & 4/23/32/36/5 & $+$26.1 & [$-$7, $+$60] & 93.9 & 99/0/0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

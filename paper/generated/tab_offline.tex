@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering\small
+\caption{Offline evaluation on 40{,}002 Stockfish-labelled positions from January 2021 games, a month that contributed no
+training data. All policy columns use the same 22{,}404 positions (moves by the eventual winner or drawer, the subset the
+policy is trained on). Conf.: mean probability of the network's top move; Over.: Conf.\ minus top-1 accuracy, in
+points. CE: cross-entropy of the value head against the game result. ECE: expected calibration error of the value head against the game result (10 bins). MAE: mean absolute
+difference between $P(\text{win})-P(\text{loss})$ and Stockfish's. Sign: agreement with Stockfish on who is better.}
+\label{tab:offline}
+\setlength\tabcolsep{4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Model & Params & Top-1 (\%) & Top-5 (\%) & NLL $\downarrow$ & Conf.\ (\%) & Over.\ & CE $\downarrow$ & ECE $\downarrow$ & MAE $\downarrow$ & Sign (\%) \\
+\midrule
+Base & 12.4M & 38.0 & 74.0 & 2.233 & 47.2 & $+$9.2 & 1.232 & 0.055 & 0.321 & 72.0 \\
+Control & 12.4M & 38.6 & 74.0 & 2.330 & 53.8 & $+$15.1 & 1.055 & 0.036 & 0.316 & 73.0 \\
+Distilled & 12.4M & 40.2 & 76.2 & 2.147 & 51.1 & $+$10.9 & 1.135 & 0.049 & 0.297 & 73.8 \\
+Teacher & 24.9M & 38.7 & 73.2 & 2.413 & 54.8 & $+$16.1 & 1.290 & 0.074 & 0.296 & 72.9 \\
+\midrule
+Control (run 2) & 12.4M & 38.8 & 74.2 & 2.330 & 54.0 & $+$15.2 & 1.052 & 0.037 & 0.315 & 73.0 \\
+Distilled (run 2) & 12.4M & 40.1 & 76.2 & 2.151 & 51.1 & $+$11.0 & 1.135 & 0.049 & 0.296 & 73.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

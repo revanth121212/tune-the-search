@@ -1,0 +1,14 @@
+{
+ "base": {
+  "forward_ms": 1.05,
+  "nodes_per_move": 1728,
+  "net_calls_per_move": 277,
+  "avg_depth": 2
+ },
+ "teacher": {
+  "forward_ms": 1.371,
+  "nodes_per_move": 1461,
+  "net_calls_per_move": 232,
+  "avg_depth": 2
+ }
+}

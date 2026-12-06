@@ -1,0 +1,6 @@
+A_OPTS='{"netWeight":0.4}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 0 24 rv/sweep0.4_base-base05_0.json
+A_OPTS='{"netWeight":0.4}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 25 49 rv/sweep0.4_base-base05_25.json
+A_OPTS='{"netWeight":0.3}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 0 24 rv/sweep0.3_base-base05_0.json
+A_OPTS='{"netWeight":0.3}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 25 49 rv/sweep0.3_base-base05_25.json
+A_OPTS='{"netWeight":0.6}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 0 24 rv/sweep0.6_base-base05_0.json
+A_OPTS='{"netWeight":0.6}' B_OPTS='{"netWeight":0.5}' node match2.js ../bigbrain ../bigbrain 25 49 rv/sweep0.6_base-base05_25.json

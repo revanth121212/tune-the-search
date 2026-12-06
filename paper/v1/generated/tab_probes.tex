@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\caption{What the networks represent. Linear-probe AUC on held-out activations (best layer in parentheses) and the AUC of
+the single most informative neuron in any layer. ``Input'' is the same linear probe on the raw 909 input bits: hanging
+pieces need an AND over three input bits per square, so a gain over the input column means the network computed the
+concept. 24{,}000 positions, 18{,}000 for fitting the probes, the rest for testing.}
+\label{tab:probes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{Control} & \multicolumn{2}{c}{Distilled} & \multicolumn{2}{c}{Teacher} \\
+Concept & Rate (\%) & Input & probe & neuron & probe & neuron & probe & neuron & probe & neuron \\
+\midrule
+Own piece hanging & 22.5 & 0.719 & 0.803 (L2) & 0.639 & 0.795 (L2) & 0.635 & 0.815 (L2) & 0.631 & 0.816 (L2) & 0.674 \\
+Opponent piece hanging & 18.4 & 0.763 & 0.864 (L2) & 0.677 & 0.866 (L2) & 0.659 & 0.887 (L2) & 0.676 & 0.874 (L2) & 0.678 \\
+Own rook/queen hanging & 4.6 & 0.721 & 0.823 (L3) & 0.672 & 0.809 (L3) & 0.684 & 0.836 (L3) & 0.661 & 0.821 (L6) & 0.713 \\
+Material ahead (sanity) & 19.8 & 0.999 & 0.920 (L3) & 0.895 & 0.944 (L3) & 0.929 & 0.956 (L1) & 0.934 & 0.947 (L1) & 0.928 \\
+Stockfish: winning & 31.3 & 0.800 & 0.858 (L3) & 0.810 & 0.871 (L3) & 0.823 & 0.883 (L3) & 0.825 & 0.873 (L6) & 0.832 \\
+Stockfish: losing & 26.1 & 0.821 & 0.868 (L3) & 0.810 & 0.880 (L3) & 0.823 & 0.888 (L3) & 0.827 & 0.873 (L6) & 0.865 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

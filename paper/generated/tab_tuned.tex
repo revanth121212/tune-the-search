@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Tuning the leaf weight $w$, then comparing at the tuned value. Top: Base at each weight against Base at 0.5
+(100 games each). Bottom: direct matches with \emph{both} sides at $w=0.3$; $\Delta$Elo of the first-named model
+(95\% CI).}
+\label{tab:tuned}
+\setlength\tabcolsep{4pt}
+\begin{tabular}{lcr}
+\toprule
+Pairing & $\Delta$Elo (95\% CI) & Games \\
+\midrule
+Base $w{=}0.6$ vs.\ Base $w{=}0.5$ & $-$45 [$-$90, $-$2] & 100 \\
+Base $w{=}0.4$ vs.\ Base $w{=}0.5$ & $+$52 [$+$9, $+$97] & 100 \\
+Base $w{=}0.3$ vs.\ Base $w{=}0.5$ & $+$111 [$+$77, $+$148] & 100 \\
+\midrule
+Distilled vs.\ Control & $+$12 [$-$20, $+$45] & 200 \\
+Control vs.\ Base & $+$4 [$-$38, $+$46] & 100 \\
+Distilled vs.\ Base & $+$14 [$-$26, $+$54] & 100 \\
+Teacher vs.\ Base & $-$14 [$-$60, $+$32] & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
